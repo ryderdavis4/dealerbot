@@ -1,0 +1,46 @@
+From: leads@exampleleadsite.example
+To: leads+demo-token@leads.dealerbot.example
+Subject: New Lead: Jordan Sample - 2026 Chevrolet Equinox
+Date: Mon, 28 Sep 2026 14:05:14 -0500
+Message-ID: <adf-att-1@exampleleadsite.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="BOUND1"
+
+--BOUND1
+Content-Type: text/plain; charset="utf-8"
+
+New lead from ExampleLeadSite. See attached ADF/XML.
+--BOUND1
+Content-Type: application/xml; name="lead.xml"
+Content-Disposition: attachment; filename="lead.xml"
+
+<?xml version="1.0" encoding="UTF-8"?>
+<?adf version="1.0"?>
+<adf>
+  <prospect>
+    <id sequence="1" source="ExampleLeadSite">EX-88123</id>
+    <requestdate>2026-09-28T14:05:11-05:00</requestdate>
+    <vehicle interest="buy" status="new">
+      <id sequence="1" source="ExampleLeadSite">V-1</id>
+      <year>2026</year><make>Chevrolet</make><model>Equinox</model><trim>LT</trim>
+      <vin>1GNEXAMPLE0000001</vin><stock>EX2107</stock>
+      <price type="asking" currency="USD">31740</price>
+      <comments>Interested in Sterling Gray</comments>
+    </vehicle>
+    <vehicle interest="trade-in" status="used"><year>2018</year><make>Honda</make><model>Accord</model><odometer units="miles">64000</odometer></vehicle>
+    <customer>
+      <contact>
+        <name part="first">Jordan</name><name part="last">Sample</name>
+        <email>jordan.sample@example.com</email>
+        <phone type="voice" time="evening" preferredcontact="1">(415) 555-0142</phone>
+        <address><street line="1">1 Example St</street><city>Exampleville</city><regioncode>CA</regioncode><postalcode>94000</postalcode></address>
+      </contact>
+      <timeframe><description>Within 30 days</description></timeframe>
+      <comments>Is the gray one still available? Lease ends in November. What is the out-the-door price?</comments>
+    </customer>
+    <vendor><vendorname>Example Motors</vendorname><contact><name part="full">Internet Dept</name></contact></vendor>
+    <provider><name part="full">ExampleLeadSite</name><service>New Car Inquiry</service><url>http://example.com</url></provider>
+  </prospect>
+</adf>
+
+--BOUND1--

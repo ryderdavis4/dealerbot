@@ -1,0 +1,21 @@
+<?ADF VERSION “1.0”?>
+<?XML VERSION “1.0”?>
+<ADF>
+  <PROSPECT status=resend>
+    <ID sequence=1 source=”Cobalt”>38889</ID>
+    <REQUESTDATE>20260929T091500-0500</REQUESTDATE>
+    <VEHICLE interest=”buy” status=”used”><YEAR>2022</YEAR><MAKE>Chevrolet</MAKE><MODEL>Silverado 1500</MODEL><STOCK>U7815</STOCK><PRICE type=”asking” currency=”USD”>41500</PRICE></VEHICLE>
+    <CUSTOMER><CONTACT>
+      <NAME part=”full”>Avery Q. Johnson</NAME>
+      <EMAIL>Avery.J@Example.com</EMAIL>
+      <PHONE type=”cellphone”>1-415-555-0145</PHONE>
+    </CONTACT><COMMENTS>Would you take $38k for it? &amp; do you deliver?</COMMENTS></CUSTOMER>
+    <VENDOR><VENDORNAME>Example Motors</VENDORNAME></VENDOR>
+  </PROSPECT>
+  <prospect>
+    <requestdate>2026-09-29T09:20:00-05:00</requestdate>
+    <vehicle><year>2026</year><make>Chevrolet</make><model>Trax</model><trim>LS</trim></vehicle>
+    <customer><contact><name part="first">Maya</name><name part="last">Torres</name><phone>415-555-0117</phone></contact></customer>
+    <vendor><vendorname>Example Motors</vendorname></vendor>
+  </prospect>
+</adf>

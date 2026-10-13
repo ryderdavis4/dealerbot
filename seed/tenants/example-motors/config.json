@@ -1,0 +1,40 @@
+{
+ "id": "example-motors",
+ "store_name": "Example Motors",
+ "website_url": "https://www.example.com/",
+ "brands": [
+  "Chevrolet"
+ ],
+ "platform": null,
+ "competitors": [
+  {
+   "id": "north",
+   "name": "Example North Auto (fictional)",
+   "website_url": "https://www.example-north.com/",
+   "brands": [
+    "Chevrolet"
+   ]
+  },
+  {
+   "id": "valley",
+   "name": "Example Valley Motors (fictional)",
+   "website_url": "https://www.example-valley.com/",
+   "brands": [
+    "Chevrolet"
+   ]
+  },
+  {
+   "id": "harbor",
+   "name": "Example Harbor Auto (fictional)",
+   "website_url": "https://www.example-harbor.com/",
+   "brands": [
+    "Chevrolet"
+   ]
+  }
+ ],
+ "created_at": "2026-10-12T13:58:41-05:00",
+ "public": false,
+ "demo": true,
+ "refresh_hours": 6,
+ "note": "SIMULATED demo dealership. Fictional names, fictional prices. Never synced from any real site."
+}

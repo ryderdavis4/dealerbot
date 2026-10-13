@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dealer Bot</title>
+<meta name="description" content="Dealer Bot. Every lead, answered in minutes.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+  <a class="brand" href="#top"><span class="mark"></span>Dealer Bot</a>
+  <div class="links">
+    <a href="#pricing">Pricing</a><a href="#social">Social</a><a href="#features">Sales</a><a href="#showroom">Showroom</a><a href="#build">Build</a>
+  </div>
+  
+</nav>
+
+<main id="top">
+  <!-- 1 · Car pricing hero -->
+  <section class="hero" id="pricing" aria-label="Dealer Bot pricing">
+    <canvas id="stage" aria-label="Rotating 3D sports car. Drag to turn."></canvas>
+    <div class="hero-fallback" id="heroFallback" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 class="shine">Dealer Bot</h1>
+      <p class="tagline">Every lead. Answered in minutes.</p>
+    </div>
+    <div class="hotspots" id="hotspots"></div>
+    <div class="hero-foot">
+      <div class="hf-title">
+        <span class="eyebrow">Car pricing</span>
+        <h2>Pricing, precisely.</h2>
+      </div>
+      <div class="chips" id="chips" role="toolbar" aria-label="Pricing features"></div>
+      <p class="hint"><span class="hint-drag"></span>Drag to turn. Tap a point to explore.</p>
+    </div>
+    <aside class="spec" id="spec" role="dialog" aria-hidden="true" aria-labelledby="specTitle">
+      <button class="icon-btn spec-close" id="specClose" aria-label="Close">×</button>
+      <div class="spec-body" id="specBody"></div>
+    </aside>
+  </section>
+
+  <!-- 2 · Social media marketing -->
+  <section class="social" id="social" aria-label="Social media marketing">
+    <div class="wrap social-grid">
+      <div class="social-copy reveal">
+        <span class="eyebrow">Social media marketing</span>
+        <h2 class="h-xl">Your lot.<br>On every feed.</h2>
+        <p class="lede">Posts, reels, reviews, and local ads, drafted from the cars actually on your lot and approved by your team before anything goes live.</p>
+        <p class="hint small">Tap an app to open it.</p>
+      </div>
+      <div class="phone-stage reveal" id="phoneStage">
+        <div class="phone" id="phone">
+          <div class="phone-edge"></div>
+          <div class="screen" id="screen">
+            <div class="island"></div>
+            <div class="status" id="status"></div>
+            <div class="home" id="home">
+              <div class="widget">
+                <span class="w-k">Dealer Bot</span>
+                <span class="w-t">Up next</span>
+                <span class="w-s">New arrival walkaround · awaiting approval</span>
+              </div>
+              <div class="apps" id="apps"></div>
+              <div class="widget week-w">
+                <span class="w-k">This week</span>
+                <div class="week"><span><b>M</b><i></i></span><span><b>T</b><i></i><i></i></span><span><b>W</b><i></i></span><span class="now"><b>T</b><i></i><i></i></span><span><b>F</b><i></i><i></i><i></i></span><span><b>S</b><i></i></span><span><b>S</b></span></div>
+              </div>
+            </div>
+            <div class="app" id="app" aria-hidden="true" role="dialog"></div>
+            <div class="homebar"></div>
+          </div>
+        </div>
+        <div class="phone-floor"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · Product cards -->
+  <section class="features" id="features" aria-label="What it does for your showroom">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <span class="eyebrow">What it does for your showroom</span>
+        <h2 class="h-xl">Built for the<br>showroom floor.</h2>
+      </div>
+      <div class="bento" id="bento"></div>
+    </div>
+  </section>
+
+  <!-- 4 · Showroom band -->
+  <section class="showroom" id="showroom" aria-label="Showroom">
+    <div class="wrap sec-head center reveal">
+      <span class="eyebrow">The showroom</span>
+      <h2 class="h-xl">Every car on your lot,<br>in the spotlight.</h2>
+    </div>
+    <div class="stage3d reveal" id="stage3d"><div class="rail" id="rail"></div></div>
+  </section>
+
+  <!-- 5 · Build progress band -->
+  <section class="build" id="build" aria-label="Build progress">
+    <div class="wrap build-band reveal">
+      <div class="build-copy">
+        <span class="eyebrow">In the works</span>
+        <h2>Built live.</h2>
+        <p class="status-line" id="statusLine"><span class="dot"></span><span id="statusText">Connecting</span></p>
+        <p class="updated" id="updated"></p>
+      </div>
+      <div class="rings" id="rings"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot"><span>Dealer Bot</span></footer>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-hidden="true">
+  <button class="icon-btn sheet-close" id="sheetClose" aria-label="Close">×</button>
+  <div class="sheet-body" id="sheetBody"></div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

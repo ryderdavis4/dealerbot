@@ -1,0 +1,22 @@
+From: "Example Marketplace" <notify@marketplace-style.example>
+To: leads+demo-token@leads.dealerbot.example
+Subject: New Price Certificate Lead: Maya Torres
+Date: Tue, 29 Sep 2026 11:40:00 -0500
+Message-ID: <html-1@marketplace-style.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="ALT1"
+
+--ALT1
+Content-Type: text/html; charset=utf-8
+
+<html><body><h2>New Price Certificate Lead</h2>
+<table>
+<tr><td><b>Name</b></td><td>Maya Torres</td></tr>
+<tr><td><b>E-mail</b></td><td><a href="mailto:maya.t@example.com">maya.t@example.com</a></td></tr>
+<tr><td><b>Cell Phone</b></td><td>(415) 555-0117</td></tr>
+<tr><td><b>Vehicle</b></td><td>2026 Chevrolet Equinox LT</td></tr>
+<tr><td><b>Stock Number</b></td><td>EX2107</td></tr>
+<tr><td><b>Certificate Price</b></td><td>$30,990</td></tr>
+<tr><td><b>Comments</b></td><td>What's the out-the-door price? I'd be paying cash.</td></tr>
+</table></body></html>
+--ALT1--

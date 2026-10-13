@@ -1,0 +1,63 @@
+# Render Blueprint: Dealer Bot as ONE web service (site + /app/ + /gm/ + JSON API + scheduler, Python stdlib only).
+# SQLite + tenant data live on a persistent disk at /var/data, seeded from ./seed on first boot.
+# Single instance only: SQLite, the rate limiter and the scheduler are per-process. Render terminates HTTPS.
+services:
+  - type: web
+    name: dealerbot
+    runtime: python
+    plan: starter                 # persistent disks require a paid instance type
+    numInstances: 1
+    buildCommand: "echo 'stdlib only: nothing to install'"
+    startCommand: bash scripts/start.sh
+    healthCheckPath: /api/v2/health
+    autoDeploy: false
+    disk:
+      name: dealerbot-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.13.1"
+      - key: DEALERBOT_DATA_DIR             # DB, tenants, jobs, state all live under here
+        value: /var/data
+      - key: DEALERBOT_BIND
+        value: 0.0.0.0
+      - key: DEALERBOT_FORCE_SECURE_COOKIES
+        value: "1"
+      - key: DEALERBOT_SENDING_ENABLED      # master switch: nothing real is delivered unless "1"
+        value: "0"
+      - key: DEALERBOT_CONTACT              # shown in the price-check User-Agent
+        value: "Dealer Bot (contact via the website)"
+      # ---- secrets / per-deploy values: set in the Render dashboard, never committed ----
+      - key: DEALERBOT_SECRET_KEY           # REQUIRED. 32 random bytes, urlsafe base64. Encrypts stored dealer credentials. Keep it stable.
+        sync: false
+      - key: DEALERBOT_DOMAIN               # e.g. app.yourdomain.com once a custom domain is attached
+        sync: false
+      - key: DEALERBOT_INTAKE_EMAIL_DOMAIN
+        sync: false
+      - key: DEALERBOT_EMAIL_PROVIDER       # "", smtp, resend, sendgrid (empty = email OFF)
+        sync: false
+      - key: DEALERBOT_EMAIL_FROM
+        sync: false
+      - key: DEALERBOT_RESEND_API_KEY
+        sync: false
+      - key: DEALERBOT_SENDGRID_API_KEY
+        sync: false
+      - key: DEALERBOT_SMTP_HOST
+        sync: false
+      - key: DEALERBOT_SMTP_PORT
+        sync: false
+      - key: DEALERBOT_SMTP_USER
+        sync: false
+      - key: DEALERBOT_SMTP_PASSWORD
+        sync: false
+      - key: DEALERBOT_SMS_PROVIDER         # "", twilio (empty = SMS OFF)
+        sync: false
+      - key: DEALERBOT_TWILIO_ACCOUNT_SID
+        sync: false
+      - key: DEALERBOT_TWILIO_AUTH_TOKEN
+        sync: false
+      - key: DEALERBOT_TWILIO_MESSAGING_SERVICE_SID
+        sync: false
+      - key: DEALERBOT_LLM_API_KEY
+        sync: false

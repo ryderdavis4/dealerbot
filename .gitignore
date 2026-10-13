@@ -1,0 +1,29 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+secret*.key
+state/
+# data (lives on the Render disk, never in git)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite*
+/data/
+logs/
+*.log
+sticker_cache/
+pricing_state/
+jobs/
+# caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.DS_Store

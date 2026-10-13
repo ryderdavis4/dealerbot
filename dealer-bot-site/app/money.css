@@ -1,0 +1,13 @@
+/* Money view + Connect VinSolutions: additive styles only. */
+.mv-empty{padding:26px 20px}.mv-empty h3{font-size:16px;margin-bottom:6px;color:var(--fg)}
+.mv-code{background:#0a0a0b;border:1px solid var(--hair2);border-radius:12px;padding:10px 13px;font-size:14px;overflow-wrap:anywhere}
+.mv-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mv-rules{margin-top:10px;font-size:13px;color:#c7c7cc}.mv-rules summary{cursor:pointer;color:var(--accent)}.mv-rules li{margin:6px 0}
+.mv-mail{margin-top:14px;border:1px solid var(--hair);border-radius:12px;padding:14px 16px;background:#09090a}
+.mv-preview{border-top:1px solid var(--hair);margin-top:14px}
+.mv-item .tiny{max-width:70ch}
+@media (max-width:900px){
+  .tabbar{grid-template-columns:repeat(7,1fr)}.tabbar a{font-size:9.5px}
+  .mv-form{grid-template-columns:1fr}
+  #view .mgrid[style]{grid-template-columns:1fr!important}
+}

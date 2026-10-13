@@ -1,0 +1,30 @@
+{
+ "note": "Fallback tenant configs, used when /api/tenants is unavailable. The demo tenant is fully simulated (fictional names and prices).",
+ "tenants": [
+  {
+   "id": "example-motors",
+   "name": "Example Motors",
+   "kind": "demo",
+   "brands": [
+    "Chevrolet"
+   ],
+   "website": "https://www.example.com",
+   "address": "100 Example Way, Example City, CA",
+   "competitors": [
+    {
+     "id": "north",
+     "name": "Example North Auto"
+    },
+    {
+     "id": "valley",
+     "name": "Example Valley Motors"
+    },
+    {
+     "id": "harbor",
+     "name": "Example Harbor Auto"
+    }
+   ],
+   "primaryCompetitor": "valley"
+  }
+ ]
+}

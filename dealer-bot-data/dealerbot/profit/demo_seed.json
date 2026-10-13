@@ -1,0 +1,407 @@
+{
+ "inventory": [
+  {
+   "stock": "EX1234",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Silverado 1500",
+   "trim": "LT",
+   "color": "Black",
+   "cond": "New",
+   "price": 52490,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000001",
+   "comps": {
+    "north": 53090,
+    "valley": 52090,
+    "harbor": 53390
+   }
+  },
+  {
+   "stock": "EX1240",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Silverado 1500",
+   "trim": "RST",
+   "color": "Summit White",
+   "cond": "New",
+   "price": 58995,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000002",
+   "comps": {
+    "north": 58295,
+    "valley": 59295,
+    "harbor": 58795
+   }
+  },
+  {
+   "stock": "EX1251",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Silverado 1500",
+   "trim": "Custom",
+   "color": "Radiant Red",
+   "cond": "New",
+   "price": 46880,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000003",
+   "comps": {
+    "north": 47330,
+    "valley": 47680,
+    "harbor": 47130
+   }
+  },
+  {
+   "stock": "EX2107",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "trim": "LT",
+   "color": "Sterling Gray",
+   "cond": "New",
+   "price": 31740,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000004",
+   "comps": {
+    "north": 30990,
+    "valley": 31940,
+    "harbor": 32090
+   }
+  },
+  {
+   "stock": "EX2111",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "trim": "LT",
+   "color": "Mosaic Black",
+   "cond": "New",
+   "price": 31990,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000005",
+   "comps": {
+    "north": 31490,
+    "valley": 32140,
+    "harbor": 32590
+   }
+  },
+  {
+   "stock": "EX2130",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "trim": "RS",
+   "color": "Summit White",
+   "cond": "New",
+   "price": 34480,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000006",
+   "comps": {
+    "north": 34780,
+    "valley": 34980,
+    "harbor": 34230
+   }
+  },
+  {
+   "stock": "EX2202",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Equinox EV",
+   "trim": "LT",
+   "color": "Riptide Blue",
+   "cond": "New",
+   "price": 35100,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000007",
+   "comps": {
+    "north": 35300,
+    "valley": 34800,
+    "harbor": 35500
+   }
+  },
+  {
+   "stock": "EX3015",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Trax",
+   "trim": "1RS",
+   "color": "Cacti Green",
+   "cond": "New",
+   "price": 24890,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000008",
+   "comps": {
+    "north": 25040,
+    "valley": 25290,
+    "harbor": 25190
+   }
+  },
+  {
+   "stock": "EX3022",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Trax",
+   "trim": "LS",
+   "color": "Summit White",
+   "cond": "New",
+   "price": 21995,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000009",
+   "comps": {
+    "north": 21795,
+    "valley": 22095,
+    "harbor": 22245
+   }
+  },
+  {
+   "stock": "EX3110",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Trailblazer",
+   "trim": "RS",
+   "color": "Mosaic Black",
+   "cond": "New",
+   "price": 29640,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000010",
+   "comps": {
+    "north": 29990,
+    "valley": 29490,
+    "harbor": 30140
+   }
+  },
+  {
+   "stock": "EX3208",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Traverse",
+   "trim": "LT",
+   "color": "Summit White",
+   "cond": "New",
+   "price": 43770,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000011",
+   "comps": {
+    "north": 43470,
+    "valley": 44420,
+    "harbor": 43970
+   }
+  },
+  {
+   "stock": "EX4001",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Colorado",
+   "trim": "Z71",
+   "color": "Sterling Gray",
+   "cond": "New",
+   "price": 44250,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000012",
+   "comps": {
+    "north": 44750,
+    "valley": 44550,
+    "harbor": 44950
+   }
+  },
+  {
+   "stock": "EX4120",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Blazer EV",
+   "trim": "RS",
+   "color": "Iridescent Pearl",
+   "cond": "New",
+   "price": 55995,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000013",
+   "comps": {
+    "north": 55095,
+    "valley": 55595,
+    "harbor": 56295
+   }
+  },
+  {
+   "stock": "EX4133",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Blazer",
+   "trim": "RS",
+   "color": "Radiant Red",
+   "cond": "New",
+   "price": 47180,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000014",
+   "comps": {
+    "north": 47430,
+    "valley": 47730,
+    "harbor": 47080
+   }
+  },
+  {
+   "stock": "EX5010",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Tahoe",
+   "trim": "LT",
+   "color": "Black",
+   "cond": "New",
+   "price": 67995,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000015",
+   "comps": {
+    "north": 68795,
+    "valley": 67495,
+    "harbor": 69195
+   }
+  },
+  {
+   "stock": "EX5102",
+   "year": 2026,
+   "make": "Chevrolet",
+   "model": "Suburban",
+   "trim": "Premier",
+   "color": "Dark Ash",
+   "cond": "New",
+   "price": 81450,
+   "was": null,
+   "miles": 0,
+   "vin": "EXAMPLEVIN0000016",
+   "comps": {
+    "north": 82050,
+    "valley": 82350,
+    "harbor": 81150
+   }
+  },
+  {
+   "stock": "U7781",
+   "year": 2025,
+   "make": "Chevrolet",
+   "model": "Tahoe",
+   "trim": "Z71",
+   "color": "Black",
+   "cond": "Used",
+   "price": 64900,
+   "was": null,
+   "miles": 12400,
+   "vin": "EXAMPLEVIN0000017",
+   "comps": {
+    "north": 63700,
+    "valley": 65300,
+    "harbor": 65800
+   }
+  },
+  {
+   "stock": "U7802",
+   "year": 2024,
+   "make": "Chevrolet",
+   "model": "Colorado",
+   "trim": "Trail Boss",
+   "color": "Sand Dune",
+   "cond": "Used",
+   "price": 38900,
+   "was": null,
+   "miles": 21800,
+   "vin": "EXAMPLEVIN0000018",
+   "comps": {
+    "north": 39600,
+    "valley": 40000,
+    "harbor": 38600
+   }
+  },
+  {
+   "stock": "U7815",
+   "year": 2023,
+   "make": "Chevrolet",
+   "model": "Silverado 1500",
+   "trim": "RST",
+   "color": "Northsky Blue",
+   "cond": "Used",
+   "price": 41500,
+   "was": null,
+   "miles": 33100,
+   "vin": "EXAMPLEVIN0000019",
+   "comps": {
+    "north": 40700,
+    "valley": 42000,
+    "harbor": 42900
+   }
+  },
+  {
+   "stock": "U7830",
+   "year": 2022,
+   "make": "Chevrolet",
+   "model": "Equinox",
+   "trim": "Premier",
+   "color": "Mosaic Black",
+   "cond": "Used",
+   "price": 24750,
+   "was": null,
+   "miles": 41250,
+   "vin": "EXAMPLEVIN0000020",
+   "comps": {
+    "north": 25150,
+    "valley": 24400,
+    "harbor": 25400
+   }
+  }
+ ],
+ "competitors": [
+  {
+   "id": "north",
+   "name": "Example North Auto",
+   "dist": "6 mi"
+  },
+  {
+   "id": "valley",
+   "name": "Example Valley Motors",
+   "dist": "11 mi"
+  },
+  {
+   "id": "harbor",
+   "name": "Example Harbor Auto",
+   "dist": "18 mi"
+  }
+ ],
+ "drops": [
+  {
+   "id": "D1",
+   "comp": "valley",
+   "stock": "EX2107",
+   "from": 32690,
+   "to": 30990,
+   "ago": 35
+  },
+  {
+   "id": "D2",
+   "comp": "north",
+   "stock": "EX1240",
+   "from": 58995,
+   "to": 57995,
+   "ago": 95
+  },
+  {
+   "id": "D3",
+   "comp": "harbor",
+   "stock": "U7781",
+   "from": 66200,
+   "to": 63700,
+   "ago": 160
+  }
+ ]
+}

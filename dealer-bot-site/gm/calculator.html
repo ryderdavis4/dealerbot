@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Your store&#x27;s numbers · Dealer Bot ROI calculator for GMs</title>
+  <meta name="description" content="Enter your own leads, rates and gross to see your baseline and how many extra deals a month pay for Dealer Bot. Your inputs, not a forecast. Saved in your browser only.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="gm.css">
+  <script>document.documentElement.classList.add('gmjs');</script>
+</head>
+<body data-page="calculator">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="nav" id="top">
+    <div class="nav__inner">
+      <a class="wordmark" href="../" aria-label="Dealer Bot home"><span class="wordmark__dot" aria-hidden="true"></span>Dealer Bot</a>
+      <nav aria-label="Primary">
+        <ul class="nav__links">
+          <li><a href="../#features">Features</a></li>
+          <li><a href="../#team">Team</a></li>
+          <li><a href="../#how">How it works</a></li>
+          <li><a href="./" aria-current="page" data-testid="nav-gm-link">For GMs</a></li>
+          <li><a href="../app/#/os/calc" data-testid="nav-command-center">Command center</a></li>
+          <li><a href="../app/">Open the app</a></li>
+        </ul>
+      </nav>
+      <div class="nav__cta">
+        <a class="nav__app" href="../">Home</a>
+        <a class="btn btn--small" href="pilot.html#request" data-testid="nav-request-pilot">Request a pilot</a>
+      </div>
+    </div>
+  </header>
+  <nav class="gmnav" aria-label="For GMs sections"><ul>
+    <li><a href="./" >The 5 profit levers</a></li>
+    <li><a href="calculator.html" aria-current="page" data-testid="sub-calc">Your store's numbers</a></li>
+    <li><a href="pilot.html"  data-testid="sub-pilot">30-day pilot</a></li>
+    <li><a href="./#objections">Objections</a></li>
+    <li><a href="pilot.html#request">Request a pilot</a></li>
+  </ul></nav>
+  <main id="main" class="gm-shell">
+
+    <section class="wrap gm-hero" style="padding-bottom:10px">
+      <p class="eyebrow">Your store's numbers</p>
+      <h1 class="gm-title">What would it take<br><span class="dim">to pay for itself?</span></h1>
+      <p class="gm-lede">Enter your own numbers. You get your baseline, and how many <b>extra deals a month</b> cover Dealer Bot's price. Then type your own improvement assumptions to see scenarios. We supply none.</p>
+    </section>
+    <section class="wrap">
+      <div class="calc">
+        <form class="card" id="calc-form" novalidate autocomplete="off" data-testid="calc-form">
+          <span class="tag tag--yours">Your inputs, not a forecast</span>
+          <h3 style="margin-top:14px">Your baseline today</h3>
+          <div class="fgrid">
+            <div class="f"><label for="leads">Monthly internet leads</label><div class="in"><input id="leads" name="leads" type="text" inputmode="decimal" autocomplete="off" data-testid="in-leads" class=plain aria-describedby="leads-h leads-e"></div><span class="hint" id="leads-h">Leads per month from your website and third-party sources, before any filtering.</span><span class="err" id="leads-e" role="alert" hidden></span></div>
+            <div class="f"><label for="resp">Current average response time <span class=optional>(optional)</span></label><div class="in"><input id="resp" name="resp" type="text" inputmode="decimal" autocomplete="off" data-testid="in-resp"  aria-describedby="resp-h resp-e"><span class="u">min</span></div><span class="hint" id="resp-h">Optional. Kept for your records and the pilot baseline; it is not used in the math, because we do not claim a link between minutes and conversion.</span><span class="err" id="resp-e" role="alert" hidden></span></div>
+            <div class="f"><label for="appt">Appointment set %</label><div class="in"><input id="appt" name="appt" type="text" inputmode="decimal" autocomplete="off" data-testid="in-appt"  aria-describedby="appt-h appt-e"><span class="u">%</span></div><span class="hint" id="appt-h">Share of leads that end up with a scheduled appointment (your own definition).</span><span class="err" id="appt-e" role="alert" hidden></span></div>
+            <div class="f"><label for="show">Show %</label><div class="in"><input id="show" name="show" type="text" inputmode="decimal" autocomplete="off" data-testid="in-show"  aria-describedby="show-h show-e"><span class="u">%</span></div><span class="hint" id="show-h">Share of appointments that show up.</span><span class="err" id="show-e" role="alert" hidden></span></div>
+            <div class="f"><label for="close">Close %</label><div class="in"><input id="close" name="close" type="text" inputmode="decimal" autocomplete="off" data-testid="in-close"  aria-describedby="close-h close-e"><span class="u">%</span></div><span class="hint" id="close-h">Share of shows that buy.</span><span class="err" id="close-e" role="alert" hidden></span></div>
+            <div class="f"><label for="gross">Average front + back gross per deal</label><div class="in"><span class="u l">$</span><input id="gross" name="gross" type="text" inputmode="decimal" autocomplete="off" data-testid="in-gross"  aria-describedby="gross-h gross-e"></div><span class="hint" id="gross-h">Average total gross per delivered deal, front and back combined.</span><span class="err" id="gross-e" role="alert" hidden></span></div>
+            <div class="f full"><label for="price">Dealer Bot monthly price <span class=optional>(optional)</span></label><div class="in"><span class="u l">$</span><input id="price" name="price" type="text" inputmode="decimal" autocomplete="off" data-testid="in-price"  aria-describedby="price-h price-e"></div><span class="hint" id="price-h">Optional. Pricing is set per rooftop on a call; type any number you want to test. Nothing here is a quote.</span><span class="err" id="price-e" role="alert" hidden></span></div>
+          </div>
+          <div class="tools">
+            <button class="btn btn--ghost btn--sm2" type="button" id="btn-clear" data-testid="btn-clear">Clear saved inputs</button>
+            <button class="btn btn--ghost btn--sm2" type="button" id="btn-copy" data-testid="btn-copy">Copy my summary</button>
+            <span class="saved" id="saved" role="status" aria-live="polite" data-testid="saved-note">Saved in this browser only. Nothing is sent anywhere.</span>
+          </div>
+        </form>
+
+        <aside class="card out" aria-live="polite" data-testid="calc-output">
+          <span class="tag tag--yours">Your inputs, not a forecast</span>
+          <div id="out-empty" class="empty-note" data-testid="out-empty">Fill in the first five boxes to see your baseline and break-even. Nothing is shown until you do.</div>
+          <div id="out-main" hidden>
+            <div class="big" style="margin-top:14px"><span class="lab">Break-even</span><span class="val" id="be-val" data-testid="be-val">–</span><span class="exp" id="be-exp" data-testid="be-exp"></span></div>
+            <dl class="kv" id="kv-base" data-testid="kv-base"></dl>
+            <p class="formula" id="formula"></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap gm-sec" id="scenarios" aria-labelledby="sc-h">
+      <h2 id="sc-h">Scenarios.<br><span class="dim">You type the improvements.</span></h2>
+      <div class="card" style="margin-top:30px" data-testid="scenarios">
+        <div class="banner-yours"><b>YOUR INPUTS, NOT A FORECAST.</b><span>Dealer Bot does not supply or suggest these improvements. Each cell is your own assumption about how many <i>percentage points</i> a rate might change, so the table just does arithmetic on what you type. Leave a row blank to skip it. Nothing here is a result from any dealership.</span></div>
+        <div class="scen-wrap"><div class="tscroll"><table class="tbl scen" data-testid="scen-table">
+          <thead><tr><th>Scenario</th><th>Change in appointment set %</th><th>Change in show %</th><th>Change in close %</th><th class="num">Appts / mo</th><th class="num">Deals / mo</th><th class="num">Extra deals / mo</th><th class="num">Extra gross / mo</th><th class="num" id="net-h">Extra gross minus price</th></tr></thead>
+          <tbody><tr data-row="cons" data-testid="scen-row-cons"><td class="rowlab"><b>Conservative</b></td><td><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="s-cons-appt" data-scen="cons" data-field="appt" data-testid="s-cons-appt" aria-label="Conservative: change in appointment set % (percentage points)"><span class="u">pts</span></div></td><td><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="s-cons-show" data-scen="cons" data-field="show" data-testid="s-cons-show" aria-label="Conservative: change in show % (percentage points)"><span class="u">pts</span></div></td><td><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="s-cons-close" data-scen="cons" data-field="close" data-testid="s-cons-close" aria-label="Conservative: change in close % (percentage points)"><span class="u">pts</span></div></td><td class="num" data-out="appts">–</td><td class="num" data-out="deals">–</td><td class="num" data-out="xdeals">–</td><td class="num" data-out="xgross">–</td><td class="num" data-out="net">–</td></tr><tr data-row="base" data-testid="scen-row-base"><td class="rowlab"><b>Base</b></td><td><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="s-base-appt" data-scen="base" data-field="appt" data-testid="s-base-appt" aria-label="Base: change in appointment set % (percentage points)"><span class="u">pts</span></div></td><td><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="s-base-show" data-scen="base" data-field="show" data-testid="s-base-show" aria-label="Base: change in show % (percentage points)"><span class="u">pts</span></div></td><td><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="s-base-close" data-scen="base" data-field="close" data-testid="s-base-close" aria-label="Base: change in close % (percentage points)"><span class="u">pts</span></div></td><td class="num" data-out="appts">–</td><td class="num" data-out="deals">–</td><td class="num" data-out="xdeals">–</td><td class="num" data-out="xgross">–</td><td class="num" data-out="net">–</td></tr><tr data-row="opt" data-testid="scen-row-opt"><td class="rowlab"><b>Optimistic</b></td><td><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="s-opt-appt" data-scen="opt" data-field="appt" data-testid="s-opt-appt" aria-label="Optimistic: change in appointment set % (percentage points)"><span class="u">pts</span></div></td><td><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="s-opt-show" data-scen="opt" data-field="show" data-testid="s-opt-show" aria-label="Optimistic: change in show % (percentage points)"><span class="u">pts</span></div></td><td><div class="in"><input type="text" inputmode="decimal" autocomplete="off" id="s-opt-close" data-scen="opt" data-field="close" data-testid="s-opt-close" aria-label="Optimistic: change in close % (percentage points)"><span class="u">pts</span></div></td><td class="num" data-out="appts">–</td><td class="num" data-out="deals">–</td><td class="num" data-out="xdeals">–</td><td class="num" data-out="xgross">–</td><td class="num" data-out="net">–</td></tr></tbody></table></div></div>
+        <p class="empty-note" id="scen-empty" data-testid="scen-empty">Enter your baseline above first. Then type your own assumptions in any row.</p>
+        <p class="src" id="scen-note"></p>
+      </div>
+    </section>
+
+    <section class="wrap gm-sec">
+      <div class="two">
+        <div class="card"><h3>How the math works</h3>
+          <p class="src" style="margin-top:12px">Appointments = leads × appointment set %. Shows = appointments × show %. Deals = shows × close %. Gross = deals × average gross. Break-even deals = monthly price ÷ average gross. It counts gross only, ignoring other costs such as commissions, so treat it as a first pass. Every figure comes from what you typed.</p></div>
+        <div class="card"><h3>Then measure it for real</h3>
+          <p class="src" style="margin-top:12px">A calculator can't tell you what will happen. The 30-day pilot measures response time, appointments, shows and sold on your own leads against your own baseline, and your go/no-go rule can use the break-even you just computed.</p>
+          <div class="pdfs"><a class="btn btn--ghost btn--sm2" href="pilot.html#gonogo" data-testid="to-gonogo">Use this in a go/no-go rule</a></div></div>
+      </div>
+    </section>
+    
+    <section class="wrap"><div class="cta-band reveal-gm" data-testid="cta-band">
+      <h2>Ready to measure it on your own leads?</h2>
+      <p>Measured against your own 60–90 day baseline. Your manager approves every message. Pause anytime.</p>
+      <div class="gm-ctas"><a class="btn" href="pilot.html#request" data-testid="cta-request-pilot">Request a pilot</a><a class="btn btn--ghost" href="calculator.html">Run your numbers first</a></div>
+    </div></section>
+  </main>
+  <footer class="footer gm-foot">
+    <div class="footer__row">
+      <p class="footer__brand"><span class="wordmark__dot" aria-hidden="true"></span>Dealer Bot</p>
+      <ul class="footer__links">
+        <li><a href="./">For GMs</a></li>
+        <li><a href="calculator.html">Your store's numbers</a></li>
+        <li><a href="pilot.html">30-day pilot</a></li>
+        <li><a href="GM_One_Pager.pdf">GM one-pager (PDF)</a></li>
+        <li><a href="GM_Objection_Cheat_Sheet.pdf">Objection cheat sheet (PDF)</a></li>
+        <li><a href="../app/">Open the app</a></li>
+      </ul>
+    </div>
+    <p class="footer__small">Founder, Ryder Davis · © 2026 Dealer Bot · The demo app uses simulated data for a fictional store, "Example Motors".</p>
+  </footer>
+  <script src="gm.js" defer></script>
+<a href="../" id="newexp" style="position:fixed;left:14px;bottom:14px;z-index:9999;padding:9px 16px;border-radius:999px;background:#fff;color:#000;font:600 13px/1 -apple-system,BlinkMacSystemFont,Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,.4)">Open the new Dealer Bot experience &rarr;</a>
+</body>
+</html>

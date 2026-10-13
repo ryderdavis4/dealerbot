@@ -1,0 +1,94 @@
+{
+ "platform": "vinsolutions",
+ "name": "VinSolutions",
+ "verified": false,
+ "verified_note": "Unverified until first real login. These selectors are a starting map; the first real login runs a read-only discovery that records which pages and selectors worked.",
+ "allowed_hosts": [
+  "vinsolutions.com",
+  "vinmanager.com",
+  "coxautoinc.com"
+ ],
+ "default_login_url": "https://apps.vinmanager.com/",
+ "default_login_url_note": "Unverified guess. The dealer can paste the exact sign-in address they use.",
+ "base": "strip_last_path_segment_of_login_url",
+ "login": {
+  "username": "input[name=username], input[type=email], #username",
+  "password": "input[type=password]",
+  "submit": "button[type=submit], input[type=submit]",
+  "mfa_input": "input[name=otp], input[name=code], input[autocomplete=one-time-code]",
+  "mfa_submit": "button[type=submit], input[type=submit]",
+  "captcha": "iframe[src*=captcha], .g-recaptcha, .h-captcha, #captcha",
+  "error": ".login-error, [role=alert].error, .alert-danger",
+  "logged_in": "[data-dbx-home], .user-menu, [aria-label='User menu']"
+ },
+ "pages": {
+  "inventory": {
+   "url": "/inventory",
+   "row": "[data-dbx=inv-row], table.inventory tbody tr",
+   "fields": {
+    "vin": "[data-f=vin]",
+    "stock": "[data-f=stock]",
+    "year": "[data-f=year]",
+    "make": "[data-f=make]",
+    "model": "[data-f=model]",
+    "trim": "[data-f=trim]",
+    "price": "[data-f=price]",
+    "cost": "[data-f=cost]",
+    "age": "[data-f=age]",
+    "miles": "[data-f=miles]"
+   }
+  },
+  "leads": {
+   "url": "/leads",
+   "row": "[data-dbx=lead-row], table.leads tbody tr",
+   "fields": {
+    "id": "[data-f=id]",
+    "first": "[data-f=first]",
+    "last": "[data-f=last]",
+    "email": "[data-f=email]",
+    "phone": "[data-f=phone]",
+    "vehicle": "[data-f=vehicle]",
+    "source": "[data-f=source]",
+    "received": "[data-f=received]",
+    "status": "[data-f=status]"
+   }
+  }
+ },
+ "writes": {
+  "schedule_appointment": {
+   "url": "/leads/{lead_ref}/appointment",
+   "fill": {
+    "when": "input[name=when]",
+    "type": "select[name=type]",
+    "note": "textarea[name=note]"
+   },
+   "submit": "button[type=submit]",
+   "confirm": "[data-dbx=confirm], .confirmation"
+  },
+  "log_activity": {
+   "url": "/leads/{lead_ref}/activity",
+   "fill": {
+    "note": "textarea[name=note]"
+   },
+   "submit": "button[type=submit]",
+   "confirm": "[data-dbx=confirm], .confirmation"
+  },
+  "send_follow_up": {
+   "url": "/leads/{lead_ref}/follow-up",
+   "fill": {
+    "subject": "input[name=subject]",
+    "body": "textarea[name=body]"
+   },
+   "submit": "button[type=submit]",
+   "confirm": "[data-dbx=confirm], .confirmation"
+  },
+  "change_lead_status": {
+   "url": "/leads/{lead_ref}/status",
+   "fill": {
+    "status": "select[name=status]"
+   },
+   "submit": "button[type=submit]",
+   "confirm": "[data-dbx=confirm], .confirmation"
+  }
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "platform": "vauto",
+ "name": "vAuto",
+ "verified": false,
+ "verified_note": "Unverified until first real login. These selectors are a starting map; the first real login runs a read-only discovery that records which pages and selectors worked.",
+ "allowed_hosts": [
+  "vauto.com",
+  "coxautoinc.com"
+ ],
+ "default_login_url": "https://www2.vauto.com/",
+ "default_login_url_note": "Unverified guess. The dealer can paste the exact sign-in address they use.",
+ "base": "strip_last_path_segment_of_login_url",
+ "login": {
+  "username": "input[name=username], input[type=email], #username",
+  "password": "input[type=password]",
+  "submit": "button[type=submit], input[type=submit]",
+  "mfa_input": "input[name=otp], input[name=code], input[autocomplete=one-time-code]",
+  "mfa_submit": "button[type=submit], input[type=submit]",
+  "captcha": "iframe[src*=captcha], .g-recaptcha, .h-captcha, #captcha",
+  "error": ".login-error, [role=alert].error, .alert-danger",
+  "logged_in": "[data-dbx-home], .user-menu, [aria-label='User menu']"
+ },
+ "pages": {
+  "inventory": {
+   "url": "/inventory",
+   "row": "[data-dbx=inv-row], table.inventory tbody tr",
+   "fields": {
+    "vin": "[data-f=vin]",
+    "stock": "[data-f=stock]",
+    "year": "[data-f=year]",
+    "make": "[data-f=make]",
+    "model": "[data-f=model]",
+    "trim": "[data-f=trim]",
+    "price": "[data-f=price]",
+    "cost": "[data-f=cost]",
+    "age": "[data-f=age]",
+    "miles": "[data-f=miles]"
+   }
+  }
+ },
+ "writes": {
+  "push_price": {
+   "url": "/inventory/{vin}/price",
+   "fill": {
+    "price": "input[name=price]"
+   },
+   "submit": "button[type=submit]",
+   "confirm": "[data-dbx=confirm], .confirmation"
+  }
+ }
+}

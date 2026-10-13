@@ -1,0 +1,31 @@
+{
+ "id": "stevens-creek-chevrolet",
+ "store_name": "Stevens Creek Chevrolet",
+ "website_url": "https://www.stevenscreekchevy.com/",
+ "brands": [
+  "Chevrolet"
+ ],
+ "platform": "dealeron",
+ "competitors": [
+  {
+   "id": "fremont-chevrolet",
+   "name": "Fremont Chevrolet",
+   "website_url": "https://www.chevroletoffremont.com/",
+   "brands": [
+    "Chevrolet"
+   ],
+   "platform": "dealeron"
+  }
+ ],
+ "created_at": "2026-09-28T21:04:56-05:00",
+ "public": false,
+ "legacy_outputs": {
+  "own": "stevens_creek_chevrolet",
+  "fremont-chevrolet": "fremont_chevrolet"
+ },
+ "hidden_from_public_listing": true,
+ "review_key_sha256": "5051c95b634bc459a0773596fd8a0026ebfcd9072c7e8d93ba83c2deecf86d4b",
+ "review_label": "Ryder Davis's private review view",
+ "review_created_at": "2026-10-08T13:54:00-05:00",
+ "last_job_id": "j_c068c1ee9f920c824e6eb16f"
+}

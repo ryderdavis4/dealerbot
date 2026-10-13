@@ -1,0 +1,27 @@
+From: Example Autotrader-style Leads <leads@autotrader-style.example>
+To: leads+demo-token@leads.dealerbot.example
+Subject: Autotrader-style Lead - Check Availability - 2026 Chevrolet Silverado 1500
+Date: Tue, 29 Sep 2026 10:02:00 -0500
+Message-ID: <text-1@autotrader-style.example>
+Content-Type: text/plain; charset=utf-8
+
+You have a new lead (synthetic test fixture - not a real shopper).
+
+Lead Type: Check Availability
+First Name: Grace
+Last Name: Liu
+Email: grace.l@example.com
+Phone: 415-555-0115
+Preferred Contact: Email
+
+Vehicle of Interest
+Year: 2026
+Make: Chevrolet
+Model: Silverado 1500
+Trim: RST
+Stock #: EX1240
+VIN: 1GCEXAMPLE0000002
+Listed Price: $58,995
+
+Customer Comments:
+Is the white RST still available this weekend? Any accident history?
