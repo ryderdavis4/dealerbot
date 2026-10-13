@@ -4,6 +4,15 @@ import os, sys, json, tempfile, unittest, datetime, shutil
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
 TMP = tempfile.mkdtemp(prefix="vin-test-")
 os.environ["DEALERBOT_VIN_DATA"] = TMP
+# Deploy layout keeps real tenants in <repo>/seed/tenants (copied to the data disk at boot). Make the private store visible to the
+# read-only test without depending on a repo-local tenants/ folder: copy only its config into the temp data dir.
+_REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))))
+for _base in (os.path.join(_REPO, "dealer-bot-data", "tenants"), os.path.join(_REPO, "seed", "tenants")):
+    _cfg = os.path.join(_base, "stevens-creek-chevrolet", "config.json")
+    if os.path.isfile(_cfg):
+        os.makedirs(os.path.join(TMP, "stevens-creek-chevrolet"), exist_ok=True)
+        shutil.copy2(_cfg, os.path.join(TMP, "stevens-creek-chevrolet", "config.json"))
+        break
 from dealerbot.integrations.vinsolutions import adf, inbound, store, outcomes, metrics, digest, outbound, api, example
 from dealerbot.integrations.vinsolutions.mock_server import MockVinSolutions
 

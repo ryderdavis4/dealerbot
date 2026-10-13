@@ -180,3 +180,4 @@ body { background: #000; }
   .scen { min-width: 640px; }
 }
 @media print { .nav, .gmnav, .cta-band, .gm-foot .footer, .tools, .gm-ctas { display: none !important; } body { background: #fff; color: #000; } }
+.tag--demo{background:rgba(255,196,0,.16);color:#ffd166;border-color:rgba(255,196,0,.4)}

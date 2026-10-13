@@ -124,7 +124,7 @@
           <p>Every unit shows its days in stock, taken from the inventory date your own site publishes. Units past your threshold are flagged as aged, and the recommender treats them differently: it prefers matching a rival over a partial move, and it does not suggest raising an aged unit.</p>
           <div class="lever__cols">
             <div class="pl"><b>How it shows up in your P&amp;L</b>Floorplan interest and depreciation on units that sit. Selling or repricing an aged unit sooner is money you stop paying out each day.</div>
-            <div class="honest"><b>Straight talk</b>Real example on a public site: 77 of 339 units at Stevens Creek Chevrolet and 56 of 220 at Stevens Creek Cadillac show an inventory date 90 or more days ago (Sep 29, 2026, 6:41 PM CT). Your own count comes from your inventory.</div>
+            <div class="honest"><b>Straight talk</b><span class="tag tag--demo">DEMO DATA</span> Fictional example: 61 of 300 units at Example Motors and 44 of 210 at Example North Auto show an inventory date 90 or more days ago (simulated demo dealerships, demo timeline Sep 29, 2026, 6:41 PM CT). Your own count comes from your inventory.</div>
           </div>
         </div>
       </article>
@@ -133,30 +133,30 @@
 
     <section class="wrap gm-sec" id="example" aria-labelledby="ex-h">
       <p class="eyebrow">Worked example · lever 2</p>
-      <h2 id="ex-h" class="reveal-gm">Stevens Creek vs. Fremont.<br><span class="dim">Real prices, read from the public sites.</span></h2>
-      <p class="sub reveal-gm">This is what your sales manager would see, for a real pair of same-brand stores. It shows the price gap. It does not claim any deal was won or lost because of it.</p>
+      <h2 id="ex-h" class="reveal-gm">Your store vs. a same-brand rival.<br><span class="dim">Fictional demo prices, shown the way the tool shows real ones.</span></h2>
+      <p class="sub reveal-gm">This is what your sales manager would see for a pair of same-brand stores. It shows the price gap. It does not claim any deal was won or lost because of it.</p>
       <div class="card example reveal-gm" data-testid="rival-example">
-        <div class="example__head"><span class="tag tag--real">ACTUAL · real data</span><span class="tag">Read Sep 28, 2026, 6:41–6:45 PM PT</span><span class="tag">Manager-only view</span></div>
-        <div class="tscroll"><table class="tbl" aria-label="Stevens Creek versus Fremont advertised prices">
-          <thead><tr><th>Model / trim (new)</th><th class="num">Stevens Creek</th><th class="num">Fremont</th><th class="num">Position</th><th>What the manager sees</th></tr></thead>
-          <tbody><tr data-testid="rival-row"><td><b>2026 Trax LT</b><small>MSRPs differ ($25,590 vs $26,285): equipment may differ, so read with caution</small></td>
-          <td class="num">$21,641</td><td class="num">$23,230</td>
-          <td class="num pos-up">Stevens Creek $1,589 below</td><td>Rival is priced above you. Possible room to raise or hold, if the cars are comparable.</td></tr><tr data-testid="rival-row"><td><b>2027 Equinox ACTIV</b><small>Same MSRP: like-for-like</small></td>
-          <td class="num">$35,017</td><td class="num">$35,305</td>
-          <td class="num pos-up">Stevens Creek $288 below</td><td>Rival is priced above you. Possible room to raise or hold, if the cars are comparable.</td></tr><tr data-testid="rival-row"><td><b>2026 Trailblazer ACTIV</b><small>MSRPs differ ($31,285 vs $29,695): equipment may differ, so read with caution</small></td>
-          <td class="num">$27,549</td><td class="num">$26,070</td>
-          <td class="num pos-down">Stevens Creek $1,479 above</td><td>Rival is priced below you. Match, split the difference, or hold is the manager’s call.</td></tr><tr data-testid="rival-row"><td><b>2027 LYRIQ Luxury</b><small>MSRPs differ ($62,345 vs $62,176): equipment may differ, so read with caution</small></td>
-          <td class="num">$60,717</td><td class="num">$60,548</td>
-          <td class="num pos-flat">At market</td><td>Within the default at-market tolerance (the larger of $200 or 0.5%). Hold.</td></tr><tr data-testid="rival-row"><td><b>2027 LYRIQ Sport</b><small>MSRPs differ ($62,845 vs $62,401): equipment may differ, so read with caution</small></td>
-          <td class="num">$61,217</td><td class="num">$60,773</td>
-          <td class="num pos-down">Stevens Creek $444 above</td><td>Rival is priced below you. Match, split the difference, or hold is the manager’s call.</td></tr></tbody></table></div>
+        <div class="example__head"><span class="tag tag--demo">DEMO DATA · fictional</span><span class="tag">Demo snapshot Sep 28, 2026, 6:41 PM PT</span><span class="tag">Manager-only view</span></div>
+        <div class="tscroll"><table class="tbl" aria-label="Example Motors versus Example North Auto advertised prices (demo data)">
+          <thead><tr><th>Model / trim (new)</th><th class="num">Example Motors (you)</th><th class="num">Example North Auto</th><th class="num">Position</th><th>What the manager sees</th></tr></thead>
+          <tbody><tr data-testid="rival-row"><td><b>2026 Chevy Equinox LT</b><small>Same MSRP: like-for-like</small></td>
+          <td class="num">$31,995</td><td class="num">$31,450</td>
+          <td class="num pos-down">You $545 above</td><td>Rival is priced below you. Match, split the difference, or hold is the manager’s call.</td></tr><tr data-testid="rival-row"><td><b>2026 Chevy Silverado 1500 LT</b><small>Same MSRP: like-for-like</small></td>
+          <td class="num">$52,870</td><td class="num">$53,400</td>
+          <td class="num pos-up">You $530 below</td><td>Rival is priced above you. Possible room to raise or hold, if the cars are comparable.</td></tr><tr data-testid="rival-row"><td><b>2025 Chevy Traverse LT</b><small>MSRPs differ: equipment may differ, so read with caution</small></td>
+          <td class="num">$44,250</td><td class="num">$43,180</td>
+          <td class="num pos-down">You $1,070 above</td><td>Rival is priced below you. Match, split the difference, or hold is the manager’s call.</td></tr><tr data-testid="rival-row"><td><b>2026 Cadillac XT5 Premium Luxury</b><small>Same MSRP: like-for-like</small></td>
+          <td class="num">$49,990</td><td class="num">$48,875</td>
+          <td class="num pos-down">You $1,115 above</td><td>Rival is priced below you. Match, split the difference, or hold is the manager’s call.</td></tr><tr data-testid="rival-row"><td><b>2026 Cadillac Lyriq Tech</b><small>Same MSRP: like-for-like</small></td>
+          <td class="num">$58,590</td><td class="num">$58,990</td>
+          <td class="num pos-up">You $400 below</td><td>Rival is priced above you. Possible room to raise or hold, if the cars are comparable.</td></tr></tbody></table></div>
         <div class="note-box"><b>How to read this.</b> Chevrolet is compared with Chevrolet and Cadillac with Cadillac. A gap is only a decision prompt: the same trim can carry different equipment, which is why MSRP differences are flagged. Dealer Bot never changes a price for you, and a shopper never sees a competitor's name or price.</div>
-        <p class="src"><b>Source.</b> Advertised prices read from each dealer’s public vehicle-detail pages (stevenscreekchevy.com, fremontchevrolet.com, stevenscreekcadillac.com, fremontcadillac.com), Sep 28, 2026, 6:41–6:45 PM PT. Advertised price = the page’s fee-inclusive price (includes the $85 doc fee and $37 EVR fee and the rebates the dealer applied; excludes conditional offers such as military, first-responder or loyalty). The 2027 OPTIQ Luxury pair is left out because neither store publishes a price for it (call for price). Prices move; in production the sync re-reads them every 6 hours. Data file: <a href="../data/rival_prices.json">data/rival_prices.json</a>.</p>
+        <p class="src"><b>Source.</b> DEMO DATA: Example Motors and Example North Auto are fictional dealerships, and these prices are simulated (demo snapshot Sep 28, 2026, 6:41 PM PT). In production, advertised prices are read from each dealer’s public vehicle-detail pages, fee-inclusive, and the sync re-reads them every 6 hours. <a href="../app/">Open the demo store</a>.</p>
       </div>
       <div class="card reveal-gm" style="margin-top:18px" data-testid="rival-counts">
-        <div class="example__head"><span class="tag tag--real">ACTUAL · real data</span><span class="tag">Read Sep 29, 2026, about 6:41 PM CT</span></div>
-        <p style="color:#c7c7cc;margin-top:6px">Across every new model/trim both stores list with a posted price, the lowest advertised unit at Fremont was <b>below</b> Stevens Creek's on <b>15 of 28</b> Chevrolet model/trims and <b>7 of 12</b> Cadillac model/trims, and <b>above</b> on <b>13 of 28</b> and <b>2 of 12</b> (3 Cadillac ties). Same-brand stores are ahead on some units and behind on others, and it changes.</p>
-        <p class="src"><b>Source.</b> Public vehicle pages of the four stores' websites, synced Sep 29, 2026, about 6:41 PM CT (files in <a href="../data/inventory/status.json">data/inventory</a>). Counts compare the lowest advertised, fee-inclusive price per year/model/trim and are not adjusted for equipment differences. Unpriced units are excluded.</p>
+        <div class="example__head"><span class="tag tag--demo">DEMO DATA · fictional</span><span class="tag">Demo snapshot Sep 29, 2026, 6:41 PM CT</span></div>
+        <p style="color:#c7c7cc;margin-top:6px">Across every new model/trim both demo stores list with a posted price, the lowest advertised unit at Example North Auto was <b>below</b> Example Motors' on <b>14 of 26</b> Chevrolet model/trims and <b>6 of 11</b> Cadillac model/trims, and <b>above</b> on <b>12 of 26</b> and <b>3 of 11</b> (2 Cadillac ties). Same-brand stores are ahead on some units and behind on others, and it changes.</p>
+        <p class="src"><b>Source.</b> DEMO DATA: simulated inventory for the fictional Example Motors and Example North Auto (demo snapshot Sep 29, 2026, 6:41 PM CT). Counts compare the lowest advertised, fee-inclusive price per year/model/trim and are not adjusted for equipment differences. Unpriced units are excluded.</p>
       </div>
     </section>
 
