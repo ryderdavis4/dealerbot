@@ -7,7 +7,7 @@ services:
     runtime: python
     plan: free                    # free demo: no disk, data reseeds on each start
     numInstances: 1
-    buildCommand: "echo 'stdlib only: nothing to install'"
+    buildCommand: pip install -r requirements.txt
     startCommand: bash scripts/start.sh
     healthCheckPath: /api/v2/health
     autoDeploy: true
