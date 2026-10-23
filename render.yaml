@@ -10,7 +10,7 @@ services:
     buildCommand: "echo 'stdlib only: nothing to install'"
     startCommand: bash scripts/start.sh
     healthCheckPath: /api/v2/health
-    autoDeploy: false
+    autoDeploy: true
     envVars:
       - key: PYTHON_VERSION
         value: "3.13.1"

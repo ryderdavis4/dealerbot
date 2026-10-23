@@ -19,6 +19,7 @@ state/
 logs/
 *.log
 sticker_cache/
+!seed/sticker_cache/
 pricing_state/
 jobs/
 # caches
