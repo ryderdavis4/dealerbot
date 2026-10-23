@@ -16,9 +16,15 @@ def _key():
         return _key_cache[0]
     env = os.environ.get("DEALERBOT_SECRET_KEY")
     if env:
-        k = base64.urlsafe_b64decode(env + "=" * (-len(env) % 4))
+        # A 32-byte urlsafe-base64 key is used as-is; any other string (e.g. Render generateValue) is stretched with SHA-256.
+        env = env.strip()
+        try:
+            k = base64.urlsafe_b64decode(env + "=" * (-len(env) % 4))
+        except Exception:
+            k = b""
         if len(k) != 32:
-            raise RuntimeError("DEALERBOT_SECRET_KEY must be 32 bytes, urlsafe-base64")
+            import hashlib
+            k = hashlib.sha256(env.encode()).digest()
     else:
         with _lock:
             if os.path.exists(KEY_FILE):

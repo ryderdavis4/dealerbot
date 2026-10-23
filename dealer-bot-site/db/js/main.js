@@ -149,6 +149,20 @@ ACT.panel = el => { S.ui.opp = null; openSpec(el.dataset.k); };
 ACT.goto = el => { S.ui.opp = null; openSpec(el.dataset.k); };
 ACT.reload = () => { invalidate(); openSpec(specKey); };
 $('#specClose').addEventListener('click', closeSpec);
+// Wheel inside an open slide-over scrolls only the panel: never the page behind it, never closes it.
+// A nested scroller (e.g. a wide table) that can still move in that direction keeps the wheel; otherwise it goes to the panel body.
+spec.addEventListener('wheel', e => {
+  if (!spec.classList.contains('open') || e.ctrlKey) return;
+  const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * specBody.clientHeight : e.deltaY;
+  for (let n = e.target; n && n !== specBody && n !== spec; n = n.parentElement) {
+    const cs = getComputedStyle(n);
+    if (/(auto|scroll)/.test(cs.overflowY) && n.scrollHeight > n.clientHeight + 1 &&
+        ((dy < 0 && n.scrollTop > 0) || (dy > 0 && n.scrollTop + n.clientHeight < n.scrollHeight - 1))) return;
+  }
+  e.preventDefault(); e.stopPropagation();
+  specBody.scrollTop += dy;
+}, { passive: false });
+
 window.__reloadAll = async () => { invalidate(); PL.resetPillars(); S.ui = {}; await Promise.allSettled([loadOv(true)]); updateChrome(); if (specKey) { const k = specKey; specKey = null; openSpec(k); } };
 
 /* chrome: demo badge, role selector, theme */

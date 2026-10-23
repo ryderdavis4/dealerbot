@@ -1,12 +1,12 @@
 {
  "tenant": "stevens-creek-chevrolet",
- "generated_at": "2026-10-08T18:45:34-05:00",
+ "generated_at": "2026-10-23T16:42:05-05:00",
  "competitors": [
   {
    "own_store": "Stevens Creek Chevrolet",
    "competitor_store": "Fremont Chevrolet",
    "condition": "new",
-   "generated_at": "2026-10-08T18:45:34-05:00",
+   "generated_at": "2026-10-23T16:42:05-05:00",
    "gap_definition": "competitor price - own price (negative = competitor is cheaper)",
    "matched_models": 30,
    "priced_pairs": 30,
@@ -19,9 +19,9 @@
      "model": "Blazer",
      "trim": "2LT",
      "own_units": 3,
-     "competitor_units": 10,
+     "competitor_units": 11,
      "own_priced_units": 3,
-     "competitor_priced_units": 10,
+     "competitor_priced_units": 11,
      "price_basis": "advertised_price_with_fees",
      "own": {
       "vin": "3GNKBCR4XTS189769",
@@ -32,37 +32,37 @@
       "trim": "2LT",
       "exterior_color": "Summit White",
       "msrp": 38295.0,
-      "dealer_price": 37295.0,
-      "advertised_price_with_fees": 37295.0,
-      "advertised_headline_price": 37295.0,
+      "dealer_price": 36445.0,
+      "advertised_price_with_fees": 36445.0,
+      "advertised_headline_price": 36445.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Blazer-2LT-3GNKBCR4XTS189769",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gnkbcr4xts189769/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
-      "vin": "3GNKBCR45TS189839",
-      "stock_number": "C232503",
+      "vin": "3GNKBCR43TS189841",
+      "stock_number": "C229714",
       "year": 2026,
       "make": "Chevrolet",
       "model": "Blazer",
       "trim": "2LT",
-      "exterior_color": "Summit White",
+      "exterior_color": "Black",
       "msrp": 36295.0,
-      "dealer_price": 34358.0,
-      "advertised_price_with_fees": 34480.0,
-      "advertised_headline_price": 34480.0,
+      "dealer_price": 33943.0,
+      "advertised_price_with_fees": 34065.0,
+      "advertised_headline_price": 34065.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
@@ -75,11 +75,11 @@
         "amount": -500.0
        }
       ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Blazer-2LT-3GNKBCR45TS189839",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gnkbcr45ts189839/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Blazer-2LT-3GNKBCR43TS189841",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gnkbcr43ts189841/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": -2815.0,
+     "gap": -2380.0,
      "msrp_gap": -2000.0,
      "like_for_like": false
     },
@@ -102,24 +102,24 @@
       "trim": "RS",
       "exterior_color": "Sterling Gray Metallic",
       "msrp": 49570.0,
-      "dealer_price": 48570.0,
-      "advertised_price_with_fees": 48570.0,
-      "advertised_headline_price": 48570.0,
+      "dealer_price": 47396.0,
+      "advertised_price_with_fees": 47396.0,
+      "advertised_headline_price": 47396.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Blazer-RS-3GNKBERS9TS190633",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gnkbers9ts190633/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "3GNKBERS8TS190526",
@@ -130,26 +130,26 @@
       "trim": "RS",
       "exterior_color": "Sterling Gray Metallic",
       "msrp": 48345.0,
-      "dealer_price": 45672.0,
-      "advertised_price_with_fees": 45794.0,
-      "advertised_headline_price": 45794.0,
+      "dealer_price": 45172.0,
+      "advertised_price_with_fees": 45294.0,
+      "advertised_headline_price": 45294.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Blazer-RS-3GNKBERS8TS190526",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gnkbers8ts190526/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": -2776.0,
+     "gap": -2102.0,
      "msrp_gap": -1225.0,
      "like_for_like": false
     },
@@ -158,9 +158,9 @@
      "make": "Chevrolet",
      "model": "Blazer EV",
      "trim": "LT",
-     "own_units": 3,
+     "own_units": 2,
      "competitor_units": 2,
-     "own_priced_units": 3,
+     "own_priced_units": 2,
      "competitor_priced_units": 2,
      "price_basis": "advertised_price_with_fees",
      "own": {
@@ -188,11 +188,11 @@
         "amount": -3500.0
        },
        {
-        "name": "GM Educator Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Educator Offer",
         "amount": -500.0
        },
        {
@@ -202,7 +202,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Blazer+EV-LT-3GNKDARM5TS150523",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gnkdarm5ts150523/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "3GNKDARM1TS150874",
@@ -229,17 +229,17 @@
         "amount": -3500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Blazer+EV-LT-3GNKDARM1TS150874",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gnkdarm1ts150874/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "gap": 719.0,
      "msrp_gap": 795.0,
@@ -250,10 +250,10 @@
      "make": "Chevrolet",
      "model": "Bolt",
      "trim": "LT",
-     "own_units": 11,
-     "competitor_units": 15,
-     "own_priced_units": 11,
-     "competitor_priced_units": 15,
+     "own_units": 7,
+     "competitor_units": 11,
+     "own_priced_units": 7,
+     "competitor_priced_units": 11,
      "price_basis": "advertised_price_with_fees",
      "own": {
       "vin": "1G1FY6EV8VF108924",
@@ -264,15 +264,19 @@
       "trim": "LT",
       "exterior_color": "Sterling Grey Metallic",
       "msrp": 29990.0,
-      "dealer_price": 28740.0,
-      "advertised_price_with_fees": 28740.0,
-      "advertised_headline_price": 28740.0,
+      "dealer_price": 27490.0,
+      "advertised_price_with_fees": 27490.0,
+      "advertised_headline_price": 27490.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
        {
         "name": "California MyFirstEV Program",
         "amount": -3500.0
+       },
+       {
+        "name": "GM First Responder Offer",
+        "amount": -500.0
        },
        {
         "name": "GM Educator Offer",
@@ -281,28 +285,24 @@
        {
         "name": "GM Military Offer",
         "amount": -500.0
-       },
-       {
-        "name": "GM First Responder Offer",
-        "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2027-Chevrolet-Bolt-LT-1G1FY6EV8VF108924",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1g1fy6ev8vf108924/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
-      "vin": "1G1FY6EV4VF121850",
-      "stock_number": "C233466",
+      "vin": "1G1FY6EV1VF125340",
+      "stock_number": "C240741",
       "year": 2027,
       "make": "Chevrolet",
       "model": "Bolt",
       "trim": "LT",
-      "exterior_color": "Marina Blue Metallic",
-      "msrp": 29990.0,
-      "dealer_price": 27490.0,
-      "advertised_price_with_fees": 27612.0,
-      "advertised_headline_price": 27612.0,
+      "exterior_color": "Sterling Grey Metallic",
+      "msrp": 28995.0,
+      "dealer_price": 26495.0,
+      "advertised_price_with_fees": 26617.0,
+      "advertised_headline_price": 26617.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
@@ -311,31 +311,31 @@
         "amount": -3500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        }
       ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Bolt-LT-1G1FY6EV4VF121850",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1g1fy6ev4vf121850/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Bolt-LT-1G1FY6EV1VF125340",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1g1fy6ev1vf125340/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": -1128.0,
-     "msrp_gap": 0.0,
-     "like_for_like": true
+     "gap": -873.0,
+     "msrp_gap": -995.0,
+     "like_for_like": false
     },
     {
      "year": 2027,
      "make": "Chevrolet",
      "model": "Bolt",
      "trim": "RS",
-     "own_units": 12,
-     "competitor_units": 4,
-     "own_priced_units": 12,
-     "competitor_priced_units": 4,
+     "own_units": 28,
+     "competitor_units": 3,
+     "own_priced_units": 28,
+     "competitor_priced_units": 3,
      "price_basis": "advertised_price_with_fees",
      "own": {
       "vin": "1G1FZ6EV3VF105698",
@@ -346,9 +346,9 @@
       "trim": "RS",
       "exterior_color": "Mosaic Black Metallic",
       "msrp": 32995.0,
-      "dealer_price": 31745.0,
-      "advertised_price_with_fees": 31745.0,
-      "advertised_headline_price": 31745.0,
+      "dealer_price": 29495.0,
+      "advertised_price_with_fees": 29495.0,
+      "advertised_headline_price": 29495.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
@@ -361,17 +361,17 @@
         "amount": -500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM Educator Offer",
         "amount": -500.0
        },
        {
-        "name": "GM Educator Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2027-Chevrolet-Bolt-RS-1G1FZ6EV3VF105698",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1g1fz6ev3vf105698/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "1G1FZ6EV2VF122055",
@@ -393,19 +393,19 @@
         "amount": -3500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Bolt-RS-1G1FZ6EV2VF122055",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1g1fz6ev2vf122055/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": -1128.0,
+     "gap": 1122.0,
      "msrp_gap": 0.0,
      "like_for_like": true
     },
@@ -414,9 +414,9 @@
      "make": "Chevrolet",
      "model": "Colorado",
      "trim": "Trail Boss",
-     "own_units": 7,
+     "own_units": 6,
      "competitor_units": 1,
-     "own_priced_units": 7,
+     "own_priced_units": 6,
      "competitor_priced_units": 1,
      "price_basis": "advertised_price_with_fees",
      "own": {
@@ -428,9 +428,9 @@
       "trim": "Trail Boss",
       "exterior_color": "Sterling Gray Metallic",
       "msrp": 43070.0,
-      "dealer_price": 41570.0,
-      "advertised_price_with_fees": 41070.0,
-      "advertised_headline_price": 41070.0,
+      "dealer_price": 42131.0,
+      "advertised_price_with_fees": 41631.0,
+      "advertised_headline_price": 41631.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -440,17 +440,17 @@
       ],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Colorado-Trail+Boss-1GCPTEEKXT1290677",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gcpteekxt1290677/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:26-05:00"
      },
      "competitor": {
       "vin": "1GCPTEEK3T1282288",
@@ -483,9 +483,9 @@
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Colorado-Trail+Boss-1GCPTEEK3T1282288",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gcpteek3t1282288/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": 3117.0,
+     "gap": 2556.0,
      "msrp_gap": 4150.0,
      "like_for_like": false
     },
@@ -494,9 +494,9 @@
      "make": "Chevrolet",
      "model": "Colorado",
      "trim": "WT",
-     "own_units": 10,
+     "own_units": 9,
      "competitor_units": 7,
-     "own_priced_units": 10,
+     "own_priced_units": 9,
      "competitor_priced_units": 7,
      "price_basis": "advertised_price_with_fees",
      "own": {
@@ -508,9 +508,9 @@
       "trim": "WT",
       "exterior_color": "Summit White",
       "msrp": 35780.0,
-      "dealer_price": 35780.0,
-      "advertised_price_with_fees": 34780.0,
-      "advertised_headline_price": 34780.0,
+      "dealer_price": 33163.0,
+      "advertised_price_with_fees": 32163.0,
+      "advertised_headline_price": 32163.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -530,7 +530,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Colorado-WT-1GCPSBEK8T1319188",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gcpsbek8t1319188/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "1GCPTBEK5T1293016",
@@ -553,19 +553,19 @@
       ],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Colorado-WT-1GCPTBEK5T1293016",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gcptbek5t1293016/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": 1247.0,
+     "gap": 3864.0,
      "msrp_gap": 3710.0,
      "like_for_like": false
     },
@@ -574,9 +574,9 @@
      "make": "Chevrolet",
      "model": "Equinox",
      "trim": "ACTIV",
-     "own_units": 4,
+     "own_units": 5,
      "competitor_units": 2,
-     "own_priced_units": 4,
+     "own_priced_units": 5,
      "competitor_priced_units": 2,
      "price_basis": "advertised_price_with_fees",
      "own": {
@@ -595,17 +595,17 @@
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2027-Chevrolet-Equinox-ACTIV-3GNARKEG2VL141245",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gnarkeg2vl141245/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:26-05:00"
      },
      "competitor": {
       "vin": "3GNARKEG2VL153749",
@@ -623,17 +623,17 @@
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Equinox-ACTIV-3GNARKEG2VL153749",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gnarkeg2vl153749/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "gap": 122.0,
      "msrp_gap": 0.0,
@@ -643,80 +643,10 @@
      "year": 2026,
      "make": "Chevrolet",
      "model": "Equinox",
-     "trim": "LT",
+     "trim": "RS",
      "own_units": 1,
      "competitor_units": 1,
      "own_priced_units": 1,
-     "competitor_priced_units": 1,
-     "price_basis": "advertised_price_with_fees",
-     "own": {
-      "vin": "3GNAXHEG7TL526855",
-      "stock_number": "TL526855",
-      "year": 2026,
-      "make": "Chevrolet",
-      "model": "Equinox",
-      "trim": "LT",
-      "exterior_color": "Mosaic Black Metallic",
-      "msrp": 30795.0,
-      "dealer_price": 29190.0,
-      "advertised_price_with_fees": 29190.0,
-      "advertised_headline_price": 29190.0,
-      "advertised_headline_label": "Net Price:",
-      "rebates_included": [],
-      "conditional_offers": [
-       {
-        "name": "GM First Responder Offer",
-        "amount": -500.0
-       },
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
-       }
-      ],
-      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Equinox-LT-3GNAXHEG7TL526855",
-      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gnaxheg7tl526855/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
-     },
-     "competitor": {
-      "vin": "3GNAXHEG3TL535486",
-      "stock_number": "C241798",
-      "year": 2026,
-      "make": "Chevrolet",
-      "model": "Equinox",
-      "trim": "LT",
-      "exterior_color": "Summit White",
-      "msrp": 32785.0,
-      "dealer_price": 32785.0,
-      "advertised_price_with_fees": 32907.0,
-      "advertised_headline_price": 32907.0,
-      "advertised_headline_label": "Net Price:",
-      "rebates_included": [],
-      "conditional_offers": [
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
-       },
-       {
-        "name": "GM First Responder Offer",
-        "amount": -500.0
-       }
-      ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Equinox-LT-3GNAXHEG3TL535486",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gnaxheg3tl535486/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
-     },
-     "gap": 3717.0,
-     "msrp_gap": 1990.0,
-     "like_for_like": false
-    },
-    {
-     "year": 2026,
-     "make": "Chevrolet",
-     "model": "Equinox",
-     "trim": "RS",
-     "own_units": 2,
-     "competitor_units": 1,
-     "own_priced_units": 2,
      "competitor_priced_units": 1,
      "price_basis": "advertised_price_with_fees",
      "own": {
@@ -745,7 +675,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Equinox-RS-3GNAXLEG3TL536933",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gnaxleg3tl536933/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:26-05:00"
      },
      "competitor": {
       "vin": "3GNAXTEG4TL535628",
@@ -763,17 +693,17 @@
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Equinox-RS-3GNAXTEG4TL535628",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gnaxteg4tl535628/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "gap": 53.0,
      "msrp_gap": 550.0,
@@ -815,7 +745,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Express+Cargo-+-1GCWGAFP7T1259437",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gcwgafp7t1259437/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "captured_at": "2026-10-23T16:41:26-05:00"
      },
      "competitor": {
       "vin": "1GCWGAFP2T1227544",
@@ -843,7 +773,7 @@
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Express+Cargo-+-1GCWGAFP2T1227544",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gcwgafp2t1227544/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:55-05:00"
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
      "gap": 12264.0,
      "msrp_gap": -283.0,
@@ -869,8 +799,8 @@
       "exterior_color": "Summit White",
       "msrp": 49645.0,
       "dealer_price": 46076.0,
-      "advertised_price_with_fees": 43076.0,
-      "advertised_headline_price": 43076.0,
+      "advertised_price_with_fees": 42576.0,
+      "advertised_headline_price": 42576.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -878,15 +808,19 @@
         "amount": -1250.0
        },
        {
-        "name": "Select Market Purchase Bonus Cash",
-        "amount": -1000.0
+        "name": "Bonus Cash",
+        "amount": -1250.0
        },
        {
-        "name": "Bonus Cash",
-        "amount": -750.0
+        "name": "Select Market Purchase Bonus Cash",
+        "amount": -1000.0
        }
       ],
       "conditional_offers": [
+       {
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
+       },
        {
         "name": "GM Military Offer",
         "amount": -500.0
@@ -902,7 +836,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+1500-Custom-3GCPKBEK2TG468245",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gcpkbek2tg468245/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "3GCPABEK2TG438150",
@@ -914,8 +848,8 @@
       "exterior_color": "Sterling Gray Metallic",
       "msrp": 48300.0,
       "dealer_price": 44928.0,
-      "advertised_price_with_fees": 42050.0,
-      "advertised_headline_price": 42050.0,
+      "advertised_price_with_fees": 41550.0,
+      "advertised_headline_price": 41550.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -923,15 +857,23 @@
         "amount": -1250.0
        },
        {
-        "name": "Select Market Purchase Bonus Cash",
-        "amount": -1000.0
+        "name": "Bonus Cash",
+        "amount": -1250.0
        },
        {
-        "name": "Bonus Cash",
-        "amount": -750.0
+        "name": "Select Market Purchase Bonus Cash",
+        "amount": -1000.0
        }
       ],
       "conditional_offers": [
+       {
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       },
        {
         "name": "GM First Responder Appreciation Month Bonus Cash",
         "amount": -500.0
@@ -939,15 +881,11 @@
        {
         "name": "GM First Responder Offer",
         "amount": -500.0
-       },
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+1500-Custom-3GCPABEK2TG438150",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gcpabek2tg438150/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "gap": -1026.0,
      "msrp_gap": -1345.0,
@@ -959,9 +897,9 @@
      "model": "Silverado 1500",
      "trim": "Custom Trail Boss",
      "own_units": 3,
-     "competitor_units": 26,
+     "competitor_units": 20,
      "own_priced_units": 3,
-     "competitor_priced_units": 26,
+     "competitor_priced_units": 20,
      "price_basis": "advertised_price_with_fees",
      "own": {
       "vin": "3GCPKCEK5TG446598",
@@ -972,9 +910,9 @@
       "trim": "Custom Trail Boss",
       "exterior_color": "Summit White",
       "msrp": 55975.0,
-      "dealer_price": 52187.0,
-      "advertised_price_with_fees": 49187.0,
-      "advertised_headline_price": 49187.0,
+      "dealer_price": 51529.0,
+      "advertised_price_with_fees": 48029.0,
+      "advertised_headline_price": 48029.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -982,15 +920,23 @@
         "amount": -1250.0
        },
        {
-        "name": "Select Market Purchase Bonus Cash",
-        "amount": -1000.0
+        "name": "Bonus Cash",
+        "amount": -1250.0
        },
        {
-        "name": "Bonus Cash",
-        "amount": -750.0
+        "name": "Select Market Purchase Bonus Cash",
+        "amount": -1000.0
        }
       ],
       "conditional_offers": [
+       {
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       },
        {
         "name": "GM First Responder Appreciation Month Bonus Cash",
         "amount": -500.0
@@ -998,15 +944,11 @@
        {
         "name": "GM First Responder Offer",
         "amount": -500.0
-       },
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+1500-Custom+Trail+Boss-3GCPKCEK5TG446598",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gcpkcek5tg446598/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "3GCPKCEK4TG255402",
@@ -1018,8 +960,8 @@
       "exterior_color": "Red Hot",
       "msrp": 55885.0,
       "dealer_price": 50741.0,
-      "advertised_price_with_fees": 47863.0,
-      "advertised_headline_price": 47863.0,
+      "advertised_price_with_fees": 47363.0,
+      "advertised_headline_price": 47363.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -1027,15 +969,19 @@
         "amount": -1250.0
        },
        {
-        "name": "Select Market Purchase Bonus Cash",
-        "amount": -1000.0
+        "name": "Bonus Cash",
+        "amount": -1250.0
        },
        {
-        "name": "Bonus Cash",
-        "amount": -750.0
+        "name": "Select Market Purchase Bonus Cash",
+        "amount": -1000.0
        }
       ],
       "conditional_offers": [
+       {
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
+       },
        {
         "name": "GM First Responder Appreciation Month Bonus Cash",
         "amount": -500.0
@@ -1051,9 +997,9 @@
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+1500-Custom+Trail+Boss-3GCPKCEK4TG255402",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gcpkcek4tg255402/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": -1324.0,
+     "gap": -666.0,
      "msrp_gap": -90.0,
      "like_for_like": false
     },
@@ -1062,10 +1008,10 @@
      "make": "Chevrolet",
      "model": "Silverado 1500",
      "trim": "LT",
-     "own_units": 14,
-     "competitor_units": 8,
-     "own_priced_units": 14,
-     "competitor_priced_units": 8,
+     "own_units": 12,
+     "competitor_units": 9,
+     "own_priced_units": 12,
+     "competitor_priced_units": 9,
      "price_basis": "advertised_price_with_fees",
      "own": {
       "vin": "3GCPACEK3TG460213",
@@ -1076,9 +1022,9 @@
       "trim": "LT",
       "exterior_color": "Summit White",
       "msrp": 53105.0,
-      "dealer_price": 48897.0,
-      "advertised_price_with_fees": 45897.0,
-      "advertised_headline_price": 45897.0,
+      "dealer_price": 48325.0,
+      "advertised_price_with_fees": 44825.0,
+      "advertised_headline_price": 44825.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -1086,15 +1032,23 @@
         "amount": -1250.0
        },
        {
-        "name": "Select Market Purchase Bonus Cash",
-        "amount": -1000.0
+        "name": "Bonus Cash",
+        "amount": -1250.0
        },
        {
-        "name": "Bonus Cash",
-        "amount": -750.0
+        "name": "Select Market Purchase Bonus Cash",
+        "amount": -1000.0
        }
       ],
       "conditional_offers": [
+       {
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       },
        {
         "name": "GM First Responder Appreciation Month Bonus Cash",
         "amount": -500.0
@@ -1102,19 +1056,15 @@
        {
         "name": "GM First Responder Offer",
         "amount": -500.0
-       },
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+1500-LT-3GCPACEK3TG460213",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gcpacek3tg460213/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
-      "vin": "3GCUKDE85TG457985",
-      "stock_number": "C229665",
+      "vin": "3GCUKDE8XTG458243",
+      "stock_number": "C229669",
       "year": 2026,
       "make": "Chevrolet",
       "model": "Silverado 1500",
@@ -1122,20 +1072,28 @@
       "exterior_color": "Summit White",
       "msrp": 62630.0,
       "dealer_price": 57922.0,
-      "advertised_price_with_fees": 53794.0,
-      "advertised_headline_price": 53794.0,
+      "advertised_price_with_fees": 52794.0,
+      "advertised_headline_price": 52794.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
-        "name": "Customer Cash",
-        "amount": -2250.0
+        "name": "Bonus Cash",
+        "amount": -3000.0
        },
        {
-        "name": "Bonus Cash",
-        "amount": -2000.0
+        "name": "Customer Cash",
+        "amount": -2250.0
        }
       ],
       "conditional_offers": [
+       {
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       },
        {
         "name": "GM First Responder Appreciation Month Bonus Cash",
         "amount": -500.0
@@ -1143,17 +1101,13 @@
        {
         "name": "GM First Responder Offer",
         "amount": -500.0
-       },
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
        }
       ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+1500-LT-3GCUKDE85TG457985",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gcukde85tg457985/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:55-05:00"
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+1500-LT-3GCUKDE8XTG458243",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gcukde8xtg458243/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
-     "gap": 7897.0,
+     "gap": 7969.0,
      "msrp_gap": 9525.0,
      "like_for_like": false
     },
@@ -1162,10 +1116,10 @@
      "make": "Chevrolet",
      "model": "Silverado 1500",
      "trim": "LT Trail Boss",
-     "own_units": 3,
-     "competitor_units": 6,
-     "own_priced_units": 3,
-     "competitor_priced_units": 6,
+     "own_units": 2,
+     "competitor_units": 5,
+     "own_priced_units": 2,
+     "competitor_priced_units": 5,
      "price_basis": "advertised_price_with_fees",
      "own": {
       "vin": "3GCUKFE86TG440334",
@@ -1177,23 +1131,23 @@
       "exterior_color": "Sterling Gray Metallic",
       "msrp": 68775.0,
       "dealer_price": 62780.0,
-      "advertised_price_with_fees": 58530.0,
-      "advertised_headline_price": 58530.0,
+      "advertised_price_with_fees": 57530.0,
+      "advertised_headline_price": 57530.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
-        "name": "Customer Cash",
-        "amount": -2250.0
+        "name": "Bonus Cash",
+        "amount": -3000.0
        },
        {
-        "name": "Bonus Cash",
-        "amount": -2000.0
+        "name": "Customer Cash",
+        "amount": -2250.0
        }
       ],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
-        "amount": -500.0
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
        },
        {
         "name": "GM First Responder Appreciation Month Bonus Cash",
@@ -1202,11 +1156,15 @@
        {
         "name": "GM First Responder Offer",
         "amount": -500.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+1500-LT+Trail+Boss-3GCUKFE86TG440334",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gcukfe86tg440334/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "3GCUKFED8TG378786",
@@ -1217,9 +1175,9 @@
       "trim": "LT Trail Boss",
       "exterior_color": "Black",
       "msrp": 69120.0,
-      "dealer_price": 65996.0,
-      "advertised_price_with_fees": 60118.0,
-      "advertised_headline_price": 60118.0,
+      "dealer_price": 63969.0,
+      "advertised_price_with_fees": 57591.0,
+      "advertised_headline_price": 57591.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -1228,13 +1186,13 @@
        },
        {
         "name": "Bonus Cash",
-        "amount": -1750.0
+        "amount": -2250.0
        }
       ],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
-        "amount": -500.0
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
        },
        {
         "name": "GM First Responder Appreciation Month Bonus Cash",
@@ -1243,13 +1201,17 @@
        {
         "name": "GM First Responder Offer",
         "amount": -500.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+1500-LT+Trail+Boss-3GCUKFED8TG378786",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gcukfed8tg378786/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:55-05:00"
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
-     "gap": 1588.0,
+     "gap": 61.0,
      "msrp_gap": 345.0,
      "like_for_like": false
     },
@@ -1258,39 +1220,43 @@
      "make": "Chevrolet",
      "model": "Silverado 1500",
      "trim": "RST",
-     "own_units": 11,
-     "competitor_units": 14,
-     "own_priced_units": 11,
-     "competitor_priced_units": 14,
+     "own_units": 9,
+     "competitor_units": 12,
+     "own_priced_units": 9,
+     "competitor_priced_units": 12,
      "price_basis": "advertised_price_with_fees",
      "own": {
-      "vin": "1GCPKWEK2TZ512610",
-      "stock_number": null,
+      "vin": "1GCPKWEK7TZ514773",
+      "stock_number": "TZ514773",
       "year": 2026,
       "make": "Chevrolet",
       "model": "Silverado 1500",
       "trim": "RST",
       "exterior_color": "Sterling Gray Metallic",
       "msrp": 54305.0,
-      "dealer_price": 54427.0,
-      "advertised_price_with_fees": 51549.0,
-      "advertised_headline_price": null,
-      "advertised_headline_label": null,
+      "dealer_price": 54305.0,
+      "advertised_price_with_fees": 50805.0,
+      "advertised_headline_price": 50805.0,
+      "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
         "name": "Customer Cash",
         "amount": -1250.0
        },
        {
-        "name": "Select Market Purchase Bonus Cash",
-        "amount": -1000.0
+        "name": "Bonus Cash",
+        "amount": -1250.0
        },
        {
-        "name": "Bonus Cash",
-        "amount": -750.0
+        "name": "Select Market Purchase Bonus Cash",
+        "amount": -1000.0
        }
       ],
       "conditional_offers": [
+       {
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
+       },
        {
         "name": "GM First Responder Appreciation Month Bonus Cash",
         "amount": -500.0
@@ -1304,22 +1270,22 @@
         "amount": -500.0
        }
       ],
-      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+1500-RST-1GCPKWEK2TZ512610",
-      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gcpkwek2tz512610/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+1500-RST-1GCPKWEK7TZ514773",
+      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gcpkwek7tz514773/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
-      "vin": "3GCUKEED0TG440630",
-      "stock_number": "C227706",
+      "vin": "3GCUKEED3TG442257",
+      "stock_number": "C227707",
       "year": 2026,
       "make": "Chevrolet",
       "model": "Silverado 1500",
       "trim": "RST",
-      "exterior_color": "Black",
+      "exterior_color": "Summit White",
       "msrp": 61285.0,
       "dealer_price": 56821.0,
-      "advertised_price_with_fees": 50943.0,
-      "advertised_headline_price": 50943.0,
+      "advertised_price_with_fees": 50443.0,
+      "advertised_headline_price": 50443.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -1328,10 +1294,18 @@
        },
        {
         "name": "Bonus Cash",
-        "amount": -1750.0
+        "amount": -2250.0
        }
       ],
       "conditional_offers": [
+       {
+        "name": "Costco Executive Member Incentive",
+        "amount": -1250.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       },
        {
         "name": "GM First Responder Appreciation Month Bonus Cash",
         "amount": -500.0
@@ -1339,118 +1313,14 @@
        {
         "name": "GM First Responder Offer",
         "amount": -500.0
-       },
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
        }
       ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+1500-RST-3GCUKEED0TG440630",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gcukeed0tg440630/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:55-05:00"
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+1500-RST-3GCUKEED3TG442257",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gcukeed3tg442257/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
-     "gap": -606.0,
+     "gap": -362.0,
      "msrp_gap": 6980.0,
-     "like_for_like": false
-    },
-    {
-     "year": 2026,
-     "make": "Chevrolet",
-     "model": "Silverado 1500",
-     "trim": "WT",
-     "own_units": 1,
-     "competitor_units": 15,
-     "own_priced_units": 1,
-     "competitor_priced_units": 15,
-     "price_basis": "advertised_price_with_fees",
-     "own": {
-      "vin": "3GCPKAEK8TG405905",
-      "stock_number": "TG405905",
-      "year": 2026,
-      "make": "Chevrolet",
-      "model": "Silverado 1500",
-      "trim": "WT",
-      "exterior_color": "Summit White",
-      "msrp": 48825.0,
-      "dealer_price": 45679.0,
-      "advertised_price_with_fees": 42679.0,
-      "advertised_headline_price": 42679.0,
-      "advertised_headline_label": "Net Price:",
-      "rebates_included": [
-       {
-        "name": "Customer Cash",
-        "amount": -1250.0
-       },
-       {
-        "name": "Select Market Purchase Bonus Cash",
-        "amount": -1000.0
-       },
-       {
-        "name": "Bonus Cash",
-        "amount": -750.0
-       }
-      ],
-      "conditional_offers": [
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
-       },
-       {
-        "name": "GM First Responder Appreciation Month Bonus Cash",
-        "amount": -500.0
-       },
-       {
-        "name": "GM First Responder Offer",
-        "amount": -500.0
-       }
-      ],
-      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+1500-WT-3GCPKAEK8TG405905",
-      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/3gcpkaek8tg405905/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
-     },
-     "competitor": {
-      "vin": "3GCNKAEK1TG343884",
-      "stock_number": "C216644",
-      "year": 2026,
-      "make": "Chevrolet",
-      "model": "Silverado 1500",
-      "trim": "WT",
-      "exterior_color": "Summit White",
-      "msrp": 42790.0,
-      "dealer_price": 40689.0,
-      "advertised_price_with_fees": 38811.0,
-      "advertised_headline_price": 38811.0,
-      "advertised_headline_label": "Net Price:",
-      "rebates_included": [
-       {
-        "name": "Customer Cash",
-        "amount": -1250.0
-       },
-       {
-        "name": "Bonus Cash",
-        "amount": -750.0
-       }
-      ],
-      "conditional_offers": [
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
-       },
-       {
-        "name": "GM First Responder Appreciation Month Bonus Cash",
-        "amount": -500.0
-       },
-       {
-        "name": "GM First Responder Offer",
-        "amount": -500.0
-       }
-      ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+1500-WT-3GCNKAEK1TG343884",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/3gcnkaek1tg343884/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
-     },
-     "gap": -3868.0,
-     "msrp_gap": -6035.0,
      "like_for_like": false
     },
     {
@@ -1458,9 +1328,9 @@
      "make": "Chevrolet",
      "model": "Silverado 2500 HD",
      "trim": "LT",
-     "own_units": 5,
+     "own_units": 4,
      "competitor_units": 1,
-     "own_priced_units": 5,
+     "own_priced_units": 4,
      "competitor_priced_units": 1,
      "price_basis": "advertised_price_with_fees",
      "own": {
@@ -1472,9 +1342,9 @@
       "trim": "LT",
       "exterior_color": "Black",
       "msrp": 71955.0,
-      "dealer_price": 66038.0,
-      "advertised_price_with_fees": 66038.0,
-      "advertised_headline_price": 66038.0,
+      "dealer_price": 66538.0,
+      "advertised_price_with_fees": 66538.0,
+      "advertised_headline_price": 66538.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
@@ -1489,7 +1359,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+2500+HD-LT-2GC4KNE75T1187131",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/2gc4kne75t1187131/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "1GC4KNEY4TF303842",
@@ -1500,9 +1370,9 @@
       "trim": "LT",
       "exterior_color": "Summit White",
       "msrp": 73955.0,
-      "dealer_price": 67063.0,
-      "advertised_price_with_fees": 66185.0,
-      "advertised_headline_price": 66185.0,
+      "dealer_price": 66063.0,
+      "advertised_price_with_fees": 65185.0,
+      "advertised_headline_price": 65185.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -1522,9 +1392,9 @@
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+2500+HD-LT-1GC4KNEY4TF303842",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gc4kney4tf303842/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:55-05:00"
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
-     "gap": 147.0,
+     "gap": -1353.0,
      "msrp_gap": 2000.0,
      "like_for_like": false
     },
@@ -1534,9 +1404,9 @@
      "model": "Silverado 2500 HD",
      "trim": "LTZ",
      "own_units": 1,
-     "competitor_units": 1,
+     "competitor_units": 2,
      "own_priced_units": 1,
-     "competitor_priced_units": 1,
+     "competitor_priced_units": 2,
      "price_basis": "advertised_price_with_fees",
      "own": {
       "vin": "1GC4KPEY6TF391949",
@@ -1569,7 +1439,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+2500+HD-LTZ-1GC4KPEY6TF391949",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gc4kpey6tf391949/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "captured_at": "2026-10-23T16:41:26-05:00"
      },
      "competitor": {
       "vin": "1GC4KPEY0TF233218",
@@ -1580,9 +1450,9 @@
       "trim": "LTZ",
       "exterior_color": "Black",
       "msrp": 84830.0,
-      "dealer_price": 76079.0,
-      "advertised_price_with_fees": 75201.0,
-      "advertised_headline_price": 75201.0,
+      "dealer_price": 74579.0,
+      "advertised_price_with_fees": 73701.0,
+      "advertised_headline_price": 73701.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -1602,9 +1472,9 @@
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+2500+HD-LTZ-1GC4KPEY0TF233218",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gc4kpey0tf233218/ip/1.jpg",
-      "captured_at": "2026-10-08T18:45:03-05:00"
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
-     "gap": -10434.0,
+     "gap": -11934.0,
      "msrp_gap": -1805.0,
      "like_for_like": false
     },
@@ -1613,38 +1483,38 @@
      "make": "Chevrolet",
      "model": "Silverado 2500 HD",
      "trim": "WT",
-     "own_units": 3,
-     "competitor_units": 12,
-     "own_priced_units": 3,
-     "competitor_priced_units": 12,
+     "own_units": 4,
+     "competitor_units": 9,
+     "own_priced_units": 4,
+     "competitor_priced_units": 9,
      "price_basis": "advertised_price_with_fees",
      "own": {
-      "vin": "1GB5ALE74TF284913",
-      "stock_number": "TF284913",
+      "vin": "1GB0ALE78TF363981",
+      "stock_number": "TF363981",
       "year": 2026,
       "make": "Chevrolet",
       "model": "Silverado 2500 HD",
       "trim": "WT",
       "exterior_color": "Summit White",
-      "msrp": 51278.0,
-      "dealer_price": 58576.0,
-      "advertised_price_with_fees": 58576.0,
-      "advertised_headline_price": 58576.0,
+      "msrp": 49468.0,
+      "dealer_price": 49468.0,
+      "advertised_price_with_fees": 49468.0,
+      "advertised_headline_price": 49468.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        }
       ],
-      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+2500+HD-WT-1GB5ALE74TF284913",
-      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gb5ale74tf284913/sp/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Silverado+2500+HD-WT-1GB0ALE78TF363981",
+      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gb0ale78tf363981/sp/1.jpg",
+      "captured_at": "2026-10-23T16:41:26-05:00"
      },
      "competitor": {
       "vin": "1GC0ALE76TF382413",
@@ -1655,27 +1525,27 @@
       "trim": "WT",
       "exterior_color": "Summit White",
       "msrp": 48740.0,
-      "dealer_price": 44879.0,
-      "advertised_price_with_fees": 45001.0,
-      "advertised_headline_price": 45001.0,
+      "dealer_price": 44191.0,
+      "advertised_price_with_fees": 44313.0,
+      "advertised_headline_price": 44313.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Silverado+2500+HD-WT-1GC0ALE76TF382413",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gc0ale76tf382413/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": -13575.0,
-     "msrp_gap": -2538.0,
+     "gap": -5155.0,
+     "msrp_gap": -728.0,
      "like_for_like": false
     },
     {
@@ -1697,9 +1567,9 @@
       "trim": "RST",
       "exterior_color": "Sterling Gray Metallic",
       "msrp": 92485.0,
-      "dealer_price": 87896.0,
-      "advertised_price_with_fees": 87896.0,
-      "advertised_headline_price": 87896.0,
+      "dealer_price": 84692.0,
+      "advertised_price_with_fees": 84692.0,
+      "advertised_headline_price": 84692.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
@@ -1714,7 +1584,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Suburban-RST-1GNS6EKDXTR341286",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gns6ekdxtr341286/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "1GNS6EK86TR436589",
@@ -1726,8 +1596,8 @@
       "exterior_color": "Summit White",
       "msrp": 83160.0,
       "dealer_price": 83160.0,
-      "advertised_price_with_fees": 88282.0,
-      "advertised_headline_price": 88282.0,
+      "advertised_price_with_fees": 83282.0,
+      "advertised_headline_price": 83282.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
@@ -1742,10 +1612,80 @@
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Suburban-RST-1GNS6EK86TR436589",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gns6ek86tr436589/ip/1.jpg",
-      "captured_at": "2026-10-08T18:45:03-05:00"
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
-     "gap": 386.0,
+     "gap": -1410.0,
      "msrp_gap": -9325.0,
+     "like_for_like": false
+    },
+    {
+     "year": 2027,
+     "make": "Chevrolet",
+     "model": "Suburban",
+     "trim": "Z71",
+     "own_units": 1,
+     "competitor_units": 1,
+     "own_priced_units": 1,
+     "competitor_priced_units": 1,
+     "price_basis": "advertised_price_with_fees",
+     "own": {
+      "vin": "1GNS6DKD8VR109749",
+      "stock_number": "VR109749",
+      "year": 2027,
+      "make": "Chevrolet",
+      "model": "Suburban",
+      "trim": "Z71",
+      "exterior_color": "Sterling Gray Metallic",
+      "msrp": 81725.0,
+      "dealer_price": 81725.0,
+      "advertised_price_with_fees": 81725.0,
+      "advertised_headline_price": 81725.0,
+      "advertised_headline_label": "Net Price:",
+      "rebates_included": [],
+      "conditional_offers": [
+       {
+        "name": "GM First Responder Offer",
+        "amount": -500.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       }
+      ],
+      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2027-Chevrolet-Suburban-Z71-1GNS6DKD8VR109749",
+      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gns6dkd8vr109749/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:26-05:00"
+     },
+     "competitor": {
+      "vin": "1GNS6DK86VR146172",
+      "stock_number": null,
+      "year": 2027,
+      "make": "Chevrolet",
+      "model": "Suburban",
+      "trim": "Z71",
+      "exterior_color": "White Sands",
+      "msrp": 83435.0,
+      "dealer_price": 83557.0,
+      "advertised_price_with_fees": 83679.0,
+      "advertised_headline_price": 83679.0,
+      "advertised_headline_label": "Net Price:",
+      "rebates_included": [],
+      "conditional_offers": [
+       {
+        "name": "GM First Responder Offer",
+        "amount": -500.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       }
+      ],
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Suburban-Z71-1GNS6DK86VR146172",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gns6dk86vr146172/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:27-05:00"
+     },
+     "gap": 1954.0,
+     "msrp_gap": 1710.0,
      "like_for_like": false
     },
     {
@@ -1784,7 +1724,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Tahoe-LS-1GNS5MKD9TR438878",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gns5mkd9tr438878/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "1GNS6MKD3TR307622",
@@ -1802,17 +1742,17 @@
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Tahoe-LS-1GNS6MKD3TR307622",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gns6mkd3tr307622/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:55-05:00"
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
      "gap": 4129.0,
      "msrp_gap": 6310.0,
@@ -1823,9 +1763,9 @@
      "make": "Chevrolet",
      "model": "Tahoe",
      "trim": "LT",
-     "own_units": 9,
+     "own_units": 8,
      "competitor_units": 1,
-     "own_priced_units": 9,
+     "own_priced_units": 8,
      "competitor_priced_units": 1,
      "price_basis": "advertised_price_with_fees",
      "own": {
@@ -1844,17 +1784,17 @@
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Tahoe-LT-1GNS6NKD1TR366738",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gns6nkd1tr366738/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "1GNS6NKD8TR471969",
@@ -1865,26 +1805,26 @@
       "trim": "LT",
       "exterior_color": "Lakeshore Blue Metallic",
       "msrp": 75145.0,
-      "dealer_price": 72482.0,
-      "advertised_price_with_fees": 72604.0,
-      "advertised_headline_price": 72604.0,
+      "dealer_price": 71982.0,
+      "advertised_price_with_fees": 72104.0,
+      "advertised_headline_price": 72104.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Tahoe-LT-1GNS6NKD8TR471969",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gns6nkd8tr471969/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:55-05:00"
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
-     "gap": 2012.0,
+     "gap": 1512.0,
      "msrp_gap": 2370.0,
      "like_for_like": false
     },
@@ -1893,9 +1833,9 @@
      "make": "Chevrolet",
      "model": "Tahoe",
      "trim": "Premier",
-     "own_units": 3,
+     "own_units": 2,
      "competitor_units": 1,
-     "own_priced_units": 3,
+     "own_priced_units": 2,
      "competitor_priced_units": 1,
      "price_basis": "advertised_price_with_fees",
      "own": {
@@ -1914,17 +1854,17 @@
       "rebates_included": [],
       "conditional_offers": [
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Tahoe-Premier-1GNS6SKD5TR327388",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gns6skd5tr327388/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "1GNS6SKD9TR431138",
@@ -1935,9 +1875,9 @@
       "trim": "Premier",
       "exterior_color": "Black",
       "msrp": 83485.0,
-      "dealer_price": 80070.0,
-      "advertised_price_with_fees": 80192.0,
-      "advertised_headline_price": 80192.0,
+      "dealer_price": 83485.0,
+      "advertised_price_with_fees": 83607.0,
+      "advertised_headline_price": 83607.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
@@ -1952,9 +1892,9 @@
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Tahoe-Premier-1GNS6SKD9TR431138",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gns6skd9tr431138/ip/1.jpg",
-      "captured_at": "2026-10-08T18:45:03-05:00"
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
-     "gap": 2020.0,
+     "gap": 5435.0,
      "msrp_gap": -1200.0,
      "like_for_like": false
     },
@@ -1964,9 +1904,9 @@
      "model": "Tahoe",
      "trim": "Z71",
      "own_units": 1,
-     "competitor_units": 2,
+     "competitor_units": 1,
      "own_priced_units": 1,
-     "competitor_priced_units": 2,
+     "competitor_priced_units": 1,
      "price_basis": "advertised_price_with_fees",
      "own": {
       "vin": "1GNS6PKD6TR448895",
@@ -1994,7 +1934,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Tahoe-Z71-1GNS6PKD6TR448895",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gns6pkd6tr448895/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "captured_at": "2026-10-23T16:41:26-05:00"
      },
      "competitor": {
       "vin": "1GNS6PKD1TR457214",
@@ -2005,9 +1945,149 @@
       "trim": "Z71",
       "exterior_color": "Summit White",
       "msrp": 78685.0,
-      "dealer_price": 75917.0,
-      "advertised_price_with_fees": 81039.0,
-      "advertised_headline_price": 81039.0,
+      "dealer_price": 78685.0,
+      "advertised_price_with_fees": 78807.0,
+      "advertised_headline_price": 78807.0,
+      "advertised_headline_label": "Net Price:",
+      "rebates_included": [],
+      "conditional_offers": [
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       },
+       {
+        "name": "GM First Responder Offer",
+        "amount": -500.0
+       }
+      ],
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Tahoe-Z71-1GNS6PKD1TR457214",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gns6pkd1tr457214/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:27-05:00"
+     },
+     "gap": 122.0,
+     "msrp_gap": 0.0,
+     "like_for_like": true
+    },
+    {
+     "year": 2027,
+     "make": "Chevrolet",
+     "model": "Traverse",
+     "trim": "LT",
+     "own_units": 4,
+     "competitor_units": 3,
+     "own_priced_units": 4,
+     "competitor_priced_units": 3,
+     "price_basis": "advertised_price_with_fees",
+     "own": {
+      "vin": "1GNERGKS4VJ164783",
+      "stock_number": "VJ164783",
+      "year": 2027,
+      "make": "Chevrolet",
+      "model": "Traverse",
+      "trim": "LT",
+      "exterior_color": "Sterling Gray Metallic",
+      "msrp": 45990.0,
+      "dealer_price": 45990.0,
+      "advertised_price_with_fees": 45990.0,
+      "advertised_headline_price": 45990.0,
+      "advertised_headline_label": "Net Price:",
+      "rebates_included": [],
+      "conditional_offers": [
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       },
+       {
+        "name": "GM First Responder Offer",
+        "amount": -500.0
+       }
+      ],
+      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2027-Chevrolet-Traverse-LT-1GNERGKS4VJ164783",
+      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gnergks4vj164783/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:26-05:00"
+     },
+     "competitor": {
+      "vin": "1GNERGKS6VJ168897",
+      "stock_number": "C241696",
+      "year": 2027,
+      "make": "Chevrolet",
+      "model": "Traverse",
+      "trim": "LT",
+      "exterior_color": "Mosaic Black Metallic",
+      "msrp": 44095.0,
+      "dealer_price": 44095.0,
+      "advertised_price_with_fees": 44217.0,
+      "advertised_headline_price": 44217.0,
+      "advertised_headline_label": "Net Price:",
+      "rebates_included": [],
+      "conditional_offers": [
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       },
+       {
+        "name": "GM First Responder Offer",
+        "amount": -500.0
+       }
+      ],
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Traverse-LT-1GNERGKS6VJ168897",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gnergks6vj168897/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:16-05:00"
+     },
+     "gap": -1773.0,
+     "msrp_gap": -1895.0,
+     "like_for_like": false
+    },
+    {
+     "year": 2027,
+     "make": "Chevrolet",
+     "model": "Traverse",
+     "trim": "RS",
+     "own_units": 2,
+     "competitor_units": 1,
+     "own_priced_units": 2,
+     "competitor_priced_units": 1,
+     "price_basis": "advertised_price_with_fees",
+     "own": {
+      "vin": "1GNEVLKS7VJ124167",
+      "stock_number": "VJ124167",
+      "year": 2027,
+      "make": "Chevrolet",
+      "model": "Traverse",
+      "trim": "RS",
+      "exterior_color": "Trillium Green Metallic",
+      "msrp": 61890.0,
+      "dealer_price": 60540.0,
+      "advertised_price_with_fees": 60540.0,
+      "advertised_headline_price": 60540.0,
+      "advertised_headline_label": "Net Price:",
+      "rebates_included": [],
+      "conditional_offers": [
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       },
+       {
+        "name": "GM First Responder Offer",
+        "amount": -500.0
+       }
+      ],
+      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2027-Chevrolet-Traverse-RS-1GNEVLKS7VJ124167",
+      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gnevlks7vj124167/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:26-05:00"
+     },
+     "competitor": {
+      "vin": "1GNEVLKS1VJ132703",
+      "stock_number": "C241915",
+      "year": 2027,
+      "make": "Chevrolet",
+      "model": "Traverse",
+      "trim": "RS",
+      "exterior_color": "Sterling Gray Metallic",
+      "msrp": 61945.0,
+      "dealer_price": 61945.0,
+      "advertised_price_with_fees": 62067.0,
+      "advertised_headline_price": 62067.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
@@ -2020,115 +2100,35 @@
         "amount": -500.0
        }
       ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Tahoe-Z71-1GNS6PKD1TR457214",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gns6pkd1tr457214/ip/1.jpg",
-      "captured_at": "2026-10-08T18:45:03-05:00"
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Traverse-RS-1GNEVLKS1VJ132703",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gnevlks1vj132703/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:27-05:00"
      },
-     "gap": 2354.0,
-     "msrp_gap": 0.0,
-     "like_for_like": true
-    },
-    {
-     "year": 2026,
-     "make": "Chevrolet",
-     "model": "Trailblazer",
-     "trim": "ACTIV",
-     "own_units": 1,
-     "competitor_units": 4,
-     "own_priced_units": 1,
-     "competitor_priced_units": 4,
-     "price_basis": "advertised_price_with_fees",
-     "own": {
-      "vin": "KL79MVSL5TB216576",
-      "stock_number": "TB216576",
-      "year": 2026,
-      "make": "Chevrolet",
-      "model": "Trailblazer",
-      "trim": "ACTIV",
-      "exterior_color": "Sterling Gray Metallic",
-      "msrp": 31285.0,
-      "dealer_price": 27427.0,
-      "advertised_price_with_fees": 26677.0,
-      "advertised_headline_price": 26677.0,
-      "advertised_headline_label": "Net Price:",
-      "rebates_included": [
-       {
-        "name": "Bonus Cash",
-        "amount": -750.0
-       }
-      ],
-      "conditional_offers": [
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
-       },
-       {
-        "name": "GM First Responder Offer",
-        "amount": -500.0
-       }
-      ],
-      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Trailblazer-ACTIV-KL79MVSL5TB216576",
-      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/kl79mvsl5tb216576/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
-     },
-     "competitor": {
-      "vin": "KL79MVSL2TB217636",
-      "stock_number": "C219564",
-      "year": 2026,
-      "make": "Chevrolet",
-      "model": "Trailblazer",
-      "trim": "ACTIV",
-      "exterior_color": "Mosaic Black Metallic",
-      "msrp": 29695.0,
-      "dealer_price": 25948.0,
-      "advertised_price_with_fees": 25320.0,
-      "advertised_headline_price": 25320.0,
-      "advertised_headline_label": "Net Price:",
-      "rebates_included": [
-       {
-        "name": "Bonus Cash",
-        "amount": -750.0
-       }
-      ],
-      "conditional_offers": [
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
-       },
-       {
-        "name": "GM First Responder Offer",
-        "amount": -500.0
-       }
-      ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Trailblazer-ACTIV-KL79MVSL2TB217636",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/kl79mvsl2tb217636/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
-     },
-     "gap": -1357.0,
-     "msrp_gap": -1590.0,
+     "gap": 1527.0,
+     "msrp_gap": 55.0,
      "like_for_like": false
     },
     {
      "year": 2027,
      "make": "Chevrolet",
      "model": "Traverse",
-     "trim": "LT",
-     "own_units": 5,
-     "competitor_units": 3,
-     "own_priced_units": 5,
-     "competitor_priced_units": 3,
+     "trim": "Z71",
+     "own_units": 4,
+     "competitor_units": 7,
+     "own_priced_units": 4,
+     "competitor_priced_units": 7,
      "price_basis": "advertised_price_with_fees",
      "own": {
-      "vin": "1GNERGKS4VJ164783",
+      "vin": "1GNEVJKS6VJ181383",
       "stock_number": null,
       "year": 2027,
       "make": "Chevrolet",
       "model": "Traverse",
-      "trim": "LT",
-      "exterior_color": "Sterling Gray Metallic",
-      "msrp": 45990.0,
-      "dealer_price": 46112.0,
-      "advertised_price_with_fees": 46234.0,
+      "trim": "Z71",
+      "exterior_color": "Trillium Green Metallic",
+      "msrp": 54885.0,
+      "dealer_price": 55007.0,
+      "advertised_price_with_fees": 55129.0,
       "advertised_headline_price": null,
       "advertised_headline_label": null,
       "rebates_included": [],
@@ -2142,79 +2142,9 @@
         "amount": -500.0
        }
       ],
-      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2027-Chevrolet-Traverse-LT-1GNERGKS4VJ164783",
-      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gnergks4vj164783/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
-     },
-     "competitor": {
-      "vin": "1GNERGKS6VJ168897",
-      "stock_number": null,
-      "year": 2027,
-      "make": "Chevrolet",
-      "model": "Traverse",
-      "trim": "LT",
-      "exterior_color": "Mosaic Black Metallic",
-      "msrp": 44095.0,
-      "dealer_price": 44217.0,
-      "advertised_price_with_fees": 44339.0,
-      "advertised_headline_price": 44339.0,
-      "advertised_headline_label": "Net Price:",
-      "rebates_included": [],
-      "conditional_offers": [
-       {
-        "name": "GM First Responder Offer",
-        "amount": -500.0
-       },
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
-       }
-      ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Traverse-LT-1GNERGKS6VJ168897",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gnergks6vj168897/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
-     },
-     "gap": -1895.0,
-     "msrp_gap": -1895.0,
-     "like_for_like": false
-    },
-    {
-     "year": 2027,
-     "make": "Chevrolet",
-     "model": "Traverse",
-     "trim": "Z71",
-     "own_units": 5,
-     "competitor_units": 6,
-     "own_priced_units": 5,
-     "competitor_priced_units": 6,
-     "price_basis": "advertised_price_with_fees",
-     "own": {
-      "vin": "1GNEVJKS5VJ104309",
-      "stock_number": "VJ104309",
-      "year": 2027,
-      "make": "Chevrolet",
-      "model": "Traverse",
-      "trim": "Z71",
-      "exterior_color": "Sterling Gray Metallic",
-      "msrp": 54190.0,
-      "dealer_price": 52958.0,
-      "advertised_price_with_fees": 52958.0,
-      "advertised_headline_price": 52958.0,
-      "advertised_headline_label": "Net Price:",
-      "rebates_included": [],
-      "conditional_offers": [
-       {
-        "name": "GM Military Offer",
-        "amount": -500.0
-       },
-       {
-        "name": "GM First Responder Offer",
-        "amount": -500.0
-       }
-      ],
-      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2027-Chevrolet-Traverse-Z71-1GNEVJKS5VJ104309",
-      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gnevjks5vj104309/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:54-05:00"
+      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2027-Chevrolet-Traverse-Z71-1GNEVJKS6VJ181383",
+      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/1gnevjks6vj181383/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:26-05:00"
      },
      "competitor": {
       "vin": "1GNEVJKS5VJ140193",
@@ -2225,12 +2155,58 @@
       "trim": "Z71",
       "exterior_color": "Mosaic Black Metallic",
       "msrp": 53590.0,
-      "dealer_price": 53590.0,
-      "advertised_price_with_fees": 53712.0,
-      "advertised_headline_price": 53712.0,
+      "dealer_price": 52397.0,
+      "advertised_price_with_fees": 52519.0,
+      "advertised_headline_price": 52519.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [],
       "conditional_offers": [
+       {
+        "name": "GM First Responder Offer",
+        "amount": -500.0
+       },
+       {
+        "name": "GM Military Offer",
+        "amount": -500.0
+       }
+      ],
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Traverse-Z71-1GNEVJKS5VJ140193",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gnevjks5vj140193/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:27-05:00"
+     },
+     "gap": -2610.0,
+     "msrp_gap": -1295.0,
+     "like_for_like": false
+    },
+    {
+     "year": 2026,
+     "make": "Chevrolet",
+     "model": "Trax",
+     "trim": "1RS",
+     "own_units": 3,
+     "competitor_units": 1,
+     "own_priced_units": 3,
+     "competitor_priced_units": 1,
+     "price_basis": "advertised_price_with_fees",
+     "own": {
+      "vin": "KL77LGEP5TC216012",
+      "stock_number": "TC216012",
+      "year": 2026,
+      "make": "Chevrolet",
+      "model": "Trax",
+      "trim": "1RS",
+      "exterior_color": "Sterling Gray Metallic",
+      "msrp": 24995.0,
+      "dealer_price": 23740.0,
+      "advertised_price_with_fees": 23740.0,
+      "advertised_headline_price": 23740.0,
+      "advertised_headline_label": "Net Price:",
+      "rebates_included": [],
+      "conditional_offers": [
+       {
+        "name": "Chevrolet GMF Bonus Cash",
+        "amount": -500.0
+       },
        {
         "name": "GM Military Offer",
         "amount": -500.0
@@ -2240,12 +2216,31 @@
         "amount": -500.0
        }
       ],
-      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2027-Chevrolet-Traverse-Z71-1GNEVJKS5VJ140193",
-      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/1gnevjks5vj140193/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:55-05:00"
+      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Trax-1RS-KL77LGEP5TC216012",
+      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/kl77lgep5tc216012/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:26-05:00"
      },
-     "gap": 754.0,
-     "msrp_gap": -600.0,
+     "competitor": {
+      "vin": "KL77LGEP6TC284416",
+      "stock_number": null,
+      "year": 2026,
+      "make": "Chevrolet",
+      "model": "Trax",
+      "trim": "1RS",
+      "exterior_color": "Mosaic Black Metallic",
+      "msrp": 25035.0,
+      "dealer_price": 25157.0,
+      "advertised_price_with_fees": 25279.0,
+      "advertised_headline_price": 25279.0,
+      "advertised_headline_label": "Net Price:",
+      "rebates_included": [],
+      "conditional_offers": [],
+      "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Trax-1RS-KL77LGEP6TC284416",
+      "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/kl77lgep6tc284416/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:16-05:00"
+     },
+     "gap": 1539.0,
+     "msrp_gap": 40.0,
      "like_for_like": false
     },
     {
@@ -2253,9 +2248,9 @@
      "make": "Chevrolet",
      "model": "Trax",
      "trim": "2RS",
-     "own_units": 2,
+     "own_units": 1,
      "competitor_units": 2,
-     "own_priced_units": 2,
+     "own_priced_units": 1,
      "competitor_priced_units": 2,
      "price_basis": "advertised_price_with_fees",
      "own": {
@@ -2267,9 +2262,9 @@
       "trim": "2RS",
       "exterior_color": "Mosaic Black Metallic",
       "msrp": 28289.0,
-      "dealer_price": 26938.0,
-      "advertised_price_with_fees": 26438.0,
-      "advertised_headline_price": 26438.0,
+      "dealer_price": 25581.0,
+      "advertised_price_with_fees": 25081.0,
+      "advertised_headline_price": 25081.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -2293,7 +2288,7 @@
       ],
       "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Trax-2RS-KL77LJEP3TC201392",
       "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/kl77ljep3tc201392/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "KL77LJEP9TC201753",
@@ -2330,9 +2325,9 @@
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Trax-2RS-KL77LJEP9TC201753",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/kl77ljep9tc201753/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": -900.0,
+     "gap": 457.0,
      "msrp_gap": -1094.0,
      "like_for_like": false
     },
@@ -2341,23 +2336,23 @@
      "make": "Chevrolet",
      "model": "Trax",
      "trim": "LT",
-     "own_units": 10,
-     "competitor_units": 10,
-     "own_priced_units": 10,
-     "competitor_priced_units": 10,
+     "own_units": 12,
+     "competitor_units": 14,
+     "own_priced_units": 12,
+     "competitor_priced_units": 14,
      "price_basis": "advertised_price_with_fees",
      "own": {
-      "vin": "KL77LHEP5TC169361",
-      "stock_number": "TC169361",
+      "vin": "KL77LHEP2TC188210",
+      "stock_number": "TC188210T",
       "year": 2026,
       "make": "Chevrolet",
       "model": "Trax",
       "trim": "LT",
-      "exterior_color": "Apex Red",
-      "msrp": 25590.0,
-      "dealer_price": 22019.0,
-      "advertised_price_with_fees": 21519.0,
-      "advertised_headline_price": 21519.0,
+      "exterior_color": "Sterling Gray Metallic",
+      "msrp": 26285.0,
+      "dealer_price": 23698.0,
+      "advertised_price_with_fees": 23198.0,
+      "advertised_headline_price": 23198.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -2379,9 +2374,9 @@
         "amount": -500.0
        }
       ],
-      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Trax-LT-KL77LHEP5TC169361",
-      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/kl77lhep5tc169361/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:44-05:00"
+      "detail_url": "https://www.stevenscreekchevy.com/new-San+Jose-2026-Chevrolet-Trax-LT-KL77LHEP2TC188210",
+      "photo_url": "https://www.stevenscreekchevy.com/inventoryphotos/20167/kl77lhep2tc188210/ip/1.jpg",
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
      "competitor": {
       "vin": "KL77LHEP4TC188189",
@@ -2392,9 +2387,9 @@
       "trim": "LT",
       "exterior_color": "Sterling Gray Metallic",
       "msrp": 26285.0,
-      "dealer_price": 23608.0,
-      "advertised_price_with_fees": 23230.0,
-      "advertised_headline_price": 23230.0,
+      "dealer_price": 22608.0,
+      "advertised_price_with_fees": 22230.0,
+      "advertised_headline_price": 22230.0,
       "advertised_headline_label": "Net Price:",
       "rebates_included": [
        {
@@ -2408,21 +2403,21 @@
         "amount": -500.0
        },
        {
-        "name": "GM First Responder Offer",
+        "name": "GM Military Offer",
         "amount": -500.0
        },
        {
-        "name": "GM Military Offer",
+        "name": "GM First Responder Offer",
         "amount": -500.0
        }
       ],
       "detail_url": "https://www.chevroletoffremont.com/new-Fremont-2026-Chevrolet-Trax-LT-KL77LHEP4TC188189",
       "photo_url": "https://www.chevroletoffremont.com/inventoryphotos/20211/kl77lhep4tc188189/ip/1.jpg",
-      "captured_at": "2026-10-08T18:44:45-05:00"
+      "captured_at": "2026-10-23T16:41:16-05:00"
      },
-     "gap": 1711.0,
-     "msrp_gap": 695.0,
-     "like_for_like": false
+     "gap": -968.0,
+     "msrp_gap": 0.0,
+     "like_for_like": true
     }
    ],
    "competitor_id": "fremont-chevrolet"

@@ -389,3 +389,5 @@ tr.drive-hl{background:rgba(255,255,255,.07);box-shadow:inset 3px 0 0 #fff}
 .bdc-tl{list-style:none;margin:6px 0;padding:0 0 0 14px;border-left:1px solid var(--line2);display:grid;gap:6px;max-height:520px;overflow:auto}
 .bdc-tl li{display:grid;grid-template-columns:150px 1fr;gap:10px;font-size:12.5px}.bdc-tl .t{color:var(--dim2);font-variant-numeric:tabular-nums}.bdc-tl li.ah .t{color:#fff}
 @media (max-width:560px){.bdc{padding:12px}.bdc-tl li{grid-template-columns:1fr;gap:0}.bdc-kpis{grid-template-columns:1fr 1fr}.bdc-v{font-size:18px}}
+/* short desktop viewports: keep the whole slide-over inside the visible window (hero has min-height 720px) */
+@media (min-width:981px) and (max-height:820px){.spec.wide,.spec.wide[data-w]{top:calc(50vh + 14px);max-height:calc(100vh - 110px)}}
