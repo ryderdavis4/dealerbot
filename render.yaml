@@ -29,8 +29,8 @@ services:
       - key: DEALERBOT_CONTACT              # shown in the price-check User-Agent
         value: "Dealer Bot (contact via the website)"
       # ---- secrets / per-deploy values: set in the Render dashboard, never committed ----
-      - key: DEALERBOT_SECRET_KEY           # REQUIRED. 32 random bytes, urlsafe base64. Encrypts stored dealer credentials. Keep it stable.
-        sync: false
+      - key: DEALERBOT_SECRET_KEY           # REQUIRED. Render generates a random value once; keep it stable.
+        generateValue: true
       - key: DEALERBOT_DOMAIN               # e.g. app.yourdomain.com once a custom domain is attached
         sync: false
       - key: DEALERBOT_INTAKE_EMAIL_DOMAIN
