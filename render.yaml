@@ -5,21 +5,17 @@ services:
   - type: web
     name: dealerbot
     runtime: python
-    plan: starter                 # persistent disks require a paid instance type
+    plan: free                    # free demo: no disk, data reseeds on each start
     numInstances: 1
     buildCommand: "echo 'stdlib only: nothing to install'"
     startCommand: bash scripts/start.sh
     healthCheckPath: /api/v2/health
     autoDeploy: false
-    disk:
-      name: dealerbot-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: PYTHON_VERSION
         value: "3.13.1"
       - key: DEALERBOT_DATA_DIR             # DB, tenants, jobs, state all live under here
-        value: /var/data
+        value: /tmp/dealerbot-data
       - key: DEALERBOT_BIND
         value: 0.0.0.0
       - key: DEALERBOT_FORCE_SECURE_COOKIES
