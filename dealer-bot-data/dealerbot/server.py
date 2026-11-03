@@ -30,6 +30,13 @@ try:
 except Exception as _e:
     vin_api = None
     slog("vin_api_unavailable", error=repr(_e)[:200])
+try:    # White-label multi-tenant platform (/s/<tenant>/, /signup/, /api/wl/*)
+    from dealerbot.wl import api as wl_api, store as wl_store, usage as wl_usage, auth as wl_auth
+except Exception as _e:
+    wl_api = None
+    slog("wl_api_unavailable", error=repr(_e)[:200])
+WL_PAGE_RE = re.compile(r"^/s/([a-z0-9][a-z0-9-]{2,47})(/?)$")
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 try:    # Connect-your-store / credential vault / plan API (additive)
     from dealerbot.dbx import api as dbx_api
 except Exception as _e:
@@ -74,6 +81,41 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     timeout = 30
     server_version = "DealerBot/1.0"
 
+    def log_request(self, code="-", size="-"):
+        super().log_request(code, size)
+        if wl_api:
+            try:
+                raw = getattr(self, "_wl_orig", None) or self.path
+                tid, _k = wl_usage.tenant_of(raw, self.headers.get("Host"))
+                wl_usage.record(raw, self.command, getattr(code, "value", code), self.headers.get("Host"), self.client_ip(),
+                                wl_auth.auth_kind(self, tid) if tid else "none")
+            except Exception:
+                pass
+
+    def _wl_route(self, method):
+        """White-label routes. Returns True if handled. /s/<tenant>/ and mapped custom hosts serve the tenant page."""
+        if not wl_api:
+            return False
+        self._wl_orig = self.path
+        u = urllib.parse.urlsplit(self.path)
+        if u.path.startswith("/api/wl/"):
+            return wl_api.handle(self, method, u.path, urllib.parse.parse_qs(u.query))
+        if method != "GET":
+            return False
+        m = WL_PAGE_RE.match(u.path)
+        if m:
+            if not m.group(2):
+                self.send_response(301); self.send_header("Location", u.path + "/" + (("?" + u.query) if u.query else "")); self.send_header("Content-Length", "0"); self.end_headers()
+                return True
+            self.path = "/wl/tenant.html"
+            return False
+        if u.path in ("/", "/index.html") and wl_store.tenant_for_host(self.headers.get("Host")):
+            self.path = "/wl/tenant.html"
+        if u.path in ("/signup", "/start"):
+            self.send_response(301); self.send_header("Location", "/signup/"); self.send_header("Content-Length", "0"); self.end_headers()
+            return True
+        return False
+
     def log_message(self, fmt, *args):
         sys.stdout.write("%s %s - %s\n" % (now_iso(), self.client_ip(), fmt % args)); sys.stdout.flush()
 
@@ -108,6 +150,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         # security headers for every response (static + API)
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("X-Frame-Options", "DENY")
+        if self.path.startswith(("/wl/", "/signup")):
+            self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self' 'sha256-uap6C9ggrWEsU2MCeLgdKP9RhBsUmkkWJqPamXosMQI='; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
+            self.send_header("Referrer-Policy", "no-referrer")
         if self.path.startswith("/app/live"):
             self.send_header("Content-Security-Policy", "default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'")
         super().end_headers()
@@ -169,6 +214,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return True
 
     def do_GET(self):
+        if self._wl_route("GET"):
+            return
         path = urllib.parse.urlsplit(self.path).path
         if dbx_api and path.startswith("/api/dbx/") and dbx_api.handle(self, "GET", path, urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)):
             return
@@ -197,6 +244,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return super().do_HEAD()
 
     def do_POST(self):
+        if self._wl_route("POST"):
+            return
         path = urllib.parse.urlsplit(self.path).path
         if dbx_api and path.startswith("/api/dbx/") and dbx_api.handle(self, "POST", path, urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)):
             return
@@ -402,6 +451,12 @@ def scheduler():
 def main():
     pdb.connect()
     jobsvc.start_workers()
+    if wl_api:
+        try:
+            added = wl_api.boot(os.environ.get("DEALERBOT_WL_SEED") or os.path.join(REPO_ROOT, "seed", "wl"))
+            slog("wl_boot", seeded=added)
+        except Exception:
+            slog("wl_boot_error", trace=traceback.format_exc()[-600:])
     if os.environ.get("DEALERBOT_SCHEDULER", "1") != "0":
         threading.Thread(target=scheduler, daemon=True).start()
         def _seed_demo():

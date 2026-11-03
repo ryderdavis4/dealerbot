@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Dealer workspace</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/wl/wl.css?v=1">
+<script type="importmap">{ "imports": { "three": "/db/vendor/three.module.js" } }</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="logo" id="logo" title="Logo slot: the store uploads its own logo">Your<br>logo</div>
+  <div><div class="sname" id="sname">Loading…</div><div class="sloc" id="sloc"></div></div>
+  <div class="grow"></div>
+  <span class="badge safe" title="Drafts only. Nothing is sent, changed or submitted.">SAFE MODE</span>
+  <span class="badge" id="roleBadge" hidden></span>
+  <button class="btn" id="signOut" type="button" hidden>Sign out</button>
+</div></header>
+
+<section class="hero" id="hero"><div class="stage" id="stage3d" aria-hidden="true"><canvas id="car3d"></canvas></div><div class="wrap herotext">
+  <h1 id="heroName">&nbsp;</h1>
+  <p id="heroTag"></p>
+  <div class="meta" id="heroMeta"></div>
+</div></section>
+
+<main class="wrap">
+  <div id="gate" class="hide">
+    <div class="card signin">
+      <h3>Staff sign in</h3>
+      <p class="sub">Sign in with the email and password used when this store was set up.</p>
+      <label class="f" for="liEmail">Email</label><input type="email" id="liEmail" autocomplete="username">
+      <label class="f" for="liPw">Password</label><input type="password" id="liPw" autocomplete="current-password">
+      <div class="row mt"><button class="btn primary" id="tokGo" type="button">Sign in</button></div>
+      <div class="err" id="tokErr"></div>
+    </div>
+  </div>
+  <div id="notfound" class="hide"><div class="note warn">This store page was not found, or it needs its private access link.</div></div>
+
+  <nav class="tabs hide" id="tabs" role="tablist" aria-label="Workspace"></nav>
+  <section class="panel" id="p-overview" data-tab="Overview"></section>
+  <section class="panel" id="p-inbox" data-tab="Approval inbox"></section>
+  <section class="panel" id="p-workers" data-tab="Bot workers"></section>
+  <section class="panel" id="p-log" data-tab="Action log"></section>
+  <section class="panel" id="p-connect" data-tab="Connect tools"></section>
+  <section class="panel" id="p-brand" data-tab="Branding"></section>
+  <section class="panel" id="p-billing" data-tab="Billing"></section>
+  <section class="panel" id="p-usage" data-tab="Usage"></section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="foot"><div class="wrap">Powered by Dealer Bot</div></footer>
+<script type="module" src="/wl/tenant.js?v=1"></script>
+</body>
+</html>

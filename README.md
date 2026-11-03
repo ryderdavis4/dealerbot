@@ -32,3 +32,15 @@ Keep `numInstances: 1` (SQLite and the in-process scheduler). Never commit `.env
 ## Local run
     PORT=8099 HOST=0.0.0.0 DEALERBOT_DATA_DIR=$(mktemp -d) bash scripts/start.sh
     cd dealer-bot-data && python3 -m unittest discover -s tests -p 'test_*.py'
+
+## White-label dealer platform (`/signup/`, `/s/<store>/`)
+
+- `/signup/`: 7-step self-serve onboarding (sign up, brand, VinSolutions, vAuto, DMS, authorize, go live). Progress is saved per store, and the GM can sign in again to resume.
+- `/s/<store>/`: the branded store workspace (overview, approval inbox, bot workers, action log, connect tools, branding, billing, usage). A store can also be served at `/` on a mapped custom domain or `<subdomain>.$DEALERBOT_DOMAIN`.
+- Code: `dealer-bot-data/dealerbot/wl/`. Pages: `dealer-bot-site/wl/`, `dealer-bot-site/signup/`. Seed stores: `seed/wl/`.
+- Isolation: every store has its own data dir (`$DATA_DIR/wl/tenants/<id>/`). The server resolves the store from the credential (store session token or private review key), never from the URL alone. A cross-store request returns 404.
+- Credentials: encrypted with AES-256-GCM. Each store has its own key (HKDF from the master key), and the AAD binds each value to its store and tool. Credentials are never echoed back.
+- Safe mode: workers use the dry-run adapter only. Every action is a draft that a named manager approves, and nothing executes (`DEALERBOT_SENDING_ENABLED=0`). Automation toggles default to OFF.
+- Billing (optional): set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID` and `STRIPE_WEBHOOK_SECRET` (webhook: `POST /api/wl/billing/webhook`). Without them the page shows "Billing not configured – test mode" and no network call is made. Pilot and demo stores stay inactive. Optional: `DEALERBOT_PLAN_PRICE_LABEL`.
+- Tests: `cd dealer-bot-data && python3 -m unittest tests.test_wl`. Run each test file on its own, because the files share a single-process harness.
+- Free plan: the data dir resets on restart, which wipes signups, sessions and usage logs. Persistent storage requires a paid disk or a database.

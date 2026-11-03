@@ -1,0 +1,80 @@
+{
+ "id": "stevens-creek-chevrolet",
+ "created_at": "2026-11-03T15:00:00-06:00",
+ "visibility": "hidden",
+ "demo": false,
+ "pilot": true,
+ "note": "Pilot tenant. Hidden from the public demo; opens only with the private review key (X-DB-Review, SHA-256 in tenants/stevens-creek-chevrolet/config.json).",
+ "brand": {
+  "display_name": "Stevens Creek Chevrolet",
+  "location": "San Jose / Santa Clara, CA",
+  "tagline": "Pricing, leads and inventory workspace",
+  "primary": "#c7c9ce",
+  "accent": "#006dc7",
+  "domains": [],
+  "subdomain": "stevens-creek-chevrolet",
+  "preset": "chevrolet",
+  "accent_hover": "#0e4180",
+  "site_colors": {
+   "fetched_at": "2026-11-03T14:59:39-06:00",
+   "page": "https://www.stevenscreekchevy.com/",
+   "note": "Read from the dealer's own public website CSS. Logo not downloaded or rehosted; the store uploads its own.",
+   "colors": [
+    {
+     "role": "Button / call-to-action background (also link color)",
+     "hex": "#006DC7",
+     "source": ":root { --cta-background-color } and a { color: var(--cta-background-color) }; https://www.stevenscreekchevy.com/ home page, inline <style> block whose source comment is /assets/styles/859/common.css; fetched 2026-11-03 14:59 CST"
+    },
+    {
+     "role": "Button hover",
+     "hex": "#0E4180",
+     "source": ":root { --cta-hover-color }; https://www.stevenscreekchevy.com/ home page, inline <style> block whose source comment is /assets/styles/859/common.css; fetched 2026-11-03 14:59 CST"
+    },
+    {
+     "role": "Button text",
+     "hex": "#FFFFFF",
+     "source": ":root { --cta-font-color: #fff }; https://www.stevenscreekchevy.com/ home page, inline <style> block whose source comment is /assets/styles/859/common.css; fetched 2026-11-03 14:59 CST"
+    },
+    {
+     "role": "Main text",
+     "hex": "#262626",
+     "source": ":root { --main-color } and body { color: #262626 }; https://www.stevenscreekchevy.com/ home page, inline <style> block whose source comment is /assets/styles/859/common.css; fetched 2026-11-03 14:59 CST"
+    },
+    {
+     "role": "Header background",
+     "hex": "#FFFFFF",
+     "source": "header { background-color: #fff }; https://www.stevenscreekchevy.com/ home page, inline <style> block whose source comment is /assets/styles/859/common.css; fetched 2026-11-03 14:59 CST"
+    },
+    {
+     "role": "Nav bar background",
+     "hex": "#EDEDED",
+     "source": ".navbar.navbar-default { background: #ededed }; https://www.stevenscreekchevy.com/ home page, inline <style> block whose source comment is /assets/styles/859/common.css; fetched 2026-11-03 14:59 CST"
+    },
+    {
+     "role": "Dropdown menu background",
+     "hex": "#393939",
+     "source": ".navbar-default .dropdown-menu { background-color: #393939 }; https://www.stevenscreekchevy.com/ home page, inline <style> block whose source comment is /assets/styles/859/common.css; fetched 2026-11-03 14:59 CST"
+    }
+   ],
+   "applied": {
+    "accent": "#006DC7 (button/link color)",
+    "accent_hover": "#0E4180 (button hover)",
+    "base": "Chevrolet preset on the Dealer Bot silver/black 3D look"
+   }
+  }
+ },
+ "website_url": "https://www.stevenscreekchevy.com/",
+ "inventory_feed_url": null,
+ "feed_status": "public_listings_read",
+ "inventory_source": {
+  "engine_tenant": "stevens-creek-chevrolet",
+  "source_label": "stevenscreekchevy.com public listings"
+ },
+ "auth": {
+  "mode": "engine_review_key"
+ },
+ "billing": {
+  "enabled": false,
+  "note": "pilot: billing inactive"
+ }
+}

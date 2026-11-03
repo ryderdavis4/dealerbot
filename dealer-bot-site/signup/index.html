@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Set up your store · Dealer Bot</title>
+<meta name="description" content="Create your dealership's Dealer Bot workspace: brand it, connect VinSolutions, vAuto and your DMS, sign the authorization and turn the bot on in Draft & Approval mode.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/wl/wl.css?v=1">
+<link rel="stylesheet" href="/signup/signup.css?v=1">
+<script type="importmap">{ "imports": { "three": "/db/vendor/three.module.js" } }</script>
+</head>
+<body class="onb">
+<header class="top"><div class="wrap">
+  <a class="db-brand" href="/"><span class="mark"></span>Dealer Bot</a>
+  <div class="grow"></div>
+  <span class="badge safe" title="Every action is a draft a manager approves">DRAFT &amp; APPROVAL MODE</span>
+  <button class="btn" id="haveAcct" type="button">Sign in to resume</button>
+</div></header>
+
+<section class="hero onb-hero" id="hero"><div class="stage" id="stage3d" aria-hidden="true"><canvas id="car3d"></canvas></div><div class="wrap herotext">
+  <span class="eyebrow">Self-serve setup · about 15 minutes</span>
+  <h1>Put Dealer Bot to work at your store.</h1>
+  <p>Create your store, brand it, plug in VinSolutions, vAuto and your DMS, sign the authorization, and the bot starts drafting work for your managers to approve.</p>
+</div></section>
+
+<main class="wrap onb-main">
+  <div class="progress" aria-label="Setup progress"><div class="bar"><i id="bar"></i></div><ol class="stepper" id="stepper"></ol></div>
+  <div class="onb-grid">
+    <div class="card panelcard" id="stepCard" aria-live="polite"></div>
+    <aside class="card preview" id="preview" aria-label="Live store page preview">
+      <div class="pv-top"><div class="logo" id="pvLogo">Your<br>logo</div><div><div class="sname" id="pvName">Your dealership</div><div class="sloc" id="pvLoc"></div></div></div>
+      <div class="pv-hero"><div class="pv-h" id="pvH">Your dealership</div><div class="pv-sub">Approval inbox · Bot workers · Action log</div><div class="pv-btn" id="pvBtn">Approve</div></div>
+      <div class="pv-conns" id="pvConns"></div>
+      <div class="pv-foot">Powered by Dealer Bot</div>
+      <div class="src">Live preview of your white-label store page.</div>
+    </aside>
+  </div>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer class="foot"><div class="wrap">Dealer Bot is an independent product, not affiliated with, certified by, endorsed by, or a partner of Cox Automotive, VinSolutions, vAuto, CDK Global, Reynolds and Reynolds, Dealertrack, Tekion or any vehicle manufacturer. Brand names are trademarks of their owners.</div></footer>
+<script type="module" src="/signup/signup.js?v=1"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+ "id": "example-motors",
+ "created_at": "2026-11-03T15:00:00-06:00",
+ "visibility": "public",
+ "demo": true,
+ "note": "DEMO DATA: fictional dealership. Fictional names, units and leads. Never synced from any real site.",
+ "brand": {
+  "display_name": "Example Motors",
+  "location": "Anytown, USA (fictional)",
+  "tagline": "Fictional demo store for the Dealer Bot white-label page",
+  "primary": "#c7c9ce",
+  "accent": "#d6a43a",
+  "domains": [],
+  "subdomain": "example-motors",
+  "preset": "chevrolet"
+ },
+ "website_url": "https://www.example.com/",
+ "inventory_feed_url": null,
+ "feed_status": "demo",
+ "inventory_source": {
+  "engine_tenant": "example-motors",
+  "source_label": "simulated DEMO inventory (fictional)"
+ },
+ "auth": {
+  "mode": "demo_public"
+ },
+ "billing": {
+  "enabled": false,
+  "note": "demo: no billing"
+ }
+}
