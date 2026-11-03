@@ -1,7 +1,7 @@
 """/api/wl/*  White-label platform API. Every /api/wl/t/<tid>/... route resolves the tenant from the request's credential
 (auth.resolve) before touching any data; all reads/writes go through store.* with that one validated tenant id."""
 import os, re, json, time, threading, hashlib, urllib.parse, traceback, collections
-from . import store, auth, connections, workers, billing, usage, crypto, presets
+from . import store, auth, connections, workers, billing, usage, crypto, presets, twofa
 
 MAX_JSON = 16 * 1024
 MAX_LOGO = 300 * 1024
@@ -294,6 +294,23 @@ def handle_tenant(h, method, tid, rest, q):
             store.write(tid, "tenant.json", t)
         workers.log_action(tid, "Onboarding", "feed_saved", "done", ctx.actor)
         return 200, {"website_url": t.get("website_url"), "inventory_feed_url": feed, "feed_status": t["feed_status"]}
+    m = re.fullmatch(r"connections/([a-z]+)/twofa(/test|/remove_key)?", rest)
+    if m:
+        admin_only()
+        cid = m.group(1)
+        if cid not in connections.TOOLS: raise HErr(404, "unknown tool")
+        try:
+            if m.group(2) == "/test":
+                r = twofa.test_code(tid, cid)            # the 6-digit code + seconds left only; never the key; not logged
+                workers.log_action(tid, "Connections", "twofa_test_code_shown", "done", ctx.actor, tool=cid)
+                return 200, {"test": r}
+            if m.group(2) == "/remove_key":
+                twofa.remove_key(tid, cid); workers.log_action(tid, "Connections", "twofa_key_removed", "done", ctx.actor, tool=cid)
+            else:
+                st = twofa.save(tid, cid, b, ctx.actor)
+                workers.log_action(tid, "Connections", "twofa_option_saved", st["method"], ctx.actor, tool=cid, key_saved=st["key_saved"])
+        except twofa.TErr as e: raise HErr(e.code, e.msg)
+        return 200, connections.overview(tid)
     m = re.fullmatch(r"connections/([a-z]+)(/remove|/test)?", rest)
     if m:
         admin_only()

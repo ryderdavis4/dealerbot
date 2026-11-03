@@ -8,7 +8,7 @@ Reynolds, Dealertrack or Tekion, and has no official integration with any of the
 anywhere: no live system is touched until (1) a live adapter exists, (2) the dealer's signed authorization is on file and
 (3) Ryder Davis approves turning it on."""
 import re, hashlib
-from . import store, crypto
+from . import store, crypto, twofa
 
 NOT_PARTNER = ("Dealer Bot is not a partner of, certified by, or endorsed by this vendor, and this is not an official integration. "
                "Saving or testing credentials does not log in anywhere.")
@@ -82,7 +82,8 @@ def catalog():
     return [{"id": cid, "name": t["name"], "kind": t["kind"], "used_for": t["used_for"], "access": t["access"], "bot_will": t["bot_will"],
              "tips": COMMON_TIPS, "providers": [{"id": k, "name": v} for k, v in (t.get("providers") or {}).items()] or None,
              "fields": [{"key": k, "label": l, "secret": sec} for k, l, sec in t["fields"]], "partner_claim": NOT_PARTNER,
-             "who": GUIDE[cid]["who"], "steps": GUIDE[cid]["steps"], "needs": GUIDE[cid]["needs"], "provider_notes": GUIDE[cid].get("provider_notes")}
+             "who": GUIDE[cid]["who"], "steps": GUIDE[cid]["steps"], "needs": GUIDE[cid]["needs"], "provider_notes": GUIDE[cid].get("provider_notes"),
+             "twofa_options": twofa.options(), "twofa_never": twofa.NEVER}
             for cid, t in ((c, TOOLS[c]) for c in ORDER)]
 
 def overview(tid):
@@ -94,7 +95,7 @@ def overview(tid):
         c.update(status=status, status_text=STATUS_TEXT[status],
                  provider=s.get("provider") if status != "not_connected" else None, provider_other=s.get("provider_other") if status != "not_connected" else None,
                  saved_at=s.get("saved_at") if status != "not_connected" else None, saved_fields=s.get("fields_present") if status != "not_connected" else [],
-                 last_test=s.get("last_test") if status != "not_connected" else None,
+                 last_test=s.get("last_test") if status != "not_connected" else None, twofa=twofa.state(tid, c["id"]),
                  live_access="OFF: no live login is attempted. Needs a live adapter, the dealer's signed authorization and Ryder's approval.")
         out.append(c)
     return {"tools": out, "authorization": authorization(tid), "authorization_text": AUTH_TEXT_V1, "authorization_version": AUTH_SHA}
@@ -167,6 +168,7 @@ def remove(tid, cid):
     if cid not in TOOLS:
         raise CErr(404, "unknown tool")
     crypto.delete(tid, cid)
+    twofa.remove_all(tid, cid)         # removing a tool's login also removes its saved authenticator key and 2FA choice
     with store.lock(tid):
         st = store.read(tid, "connections.json", {}) or {}
         st.pop(cid, None)

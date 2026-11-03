@@ -1,6 +1,7 @@
 // White-label store workspace: /s/<tenant>/ (or a mapped custom domain). The server decides what this browser may see from the
 // credential it sends (store session token or private review key); this page only renders what the API returns.
 import { $, $$, esc, fmtTime, creds, api, applyTheme, setLogo, car3d, tag } from './common.js?v=1';
+import { twofaSection, wireTwofa } from '/wl/twofa.js?v=1';
 
 const S = { tid: null, me: null, dash: null, tab: 'overview', role: null, cat: 'pricing' };
 const m = location.pathname.match(/^\/s\/([a-z0-9][a-z0-9-]{2,47})\/?$/);
@@ -181,9 +182,12 @@ function connect() {
   p.innerHTML = `<h2>Connect tools</h2><p class="sub">Status lights are real: they only turn green after the Dealer Bot team verifies access with your store. Saving or testing never logs in.</p>
     <div class="grid">${tools.map(t => `<div class="card" data-testid="conn-${esc(t.id)}"><div class="row">${light(t.status)}<b>${esc(t.name)}</b><span class="grow"></span><span class="st">${esc(t.status_text)}</span></div>
       <div class="src">${esc(t.kind)} · used for ${esc(t.used_for.join(', '))}</div>${t.saved_at ? `<div class="src">Saved ${fmtTime(t.saved_at)} · fields: ${esc(t.saved_fields.join(', '))}${t.provider ? ' · ' + esc(t.provider_other || t.provider) : ''}</div>` : ''}
-      ${t.last_test ? `<div class="src">Last check (${esc(t.last_test.kind)}): ${esc(t.last_test.message)}</div>` : ''}<div class="src">${esc(t.partner_claim)}</div></div>`).join('')}</div>
+      ${t.last_test ? `<div class="src">Last check (${esc(t.last_test.kind)}): ${esc(t.last_test.message)}</div>` : ''}${t.twofa && t.twofa.method ? `<div class="src">Sign-in codes: ${esc(t.twofa.method_title)}${t.twofa.key_saved ? ' · authenticator key saved (hidden)' : ''}</div>` : '<div class="src">Sign-in codes: not chosen yet</div>'}<div class="src">${esc(t.partner_claim)}</div></div>`).join('')}</div>
+    <h2 class="mt2">Sign-in codes (2FA)</h2><p class="sub">Choose, per tool, how sign-in codes are handled. Saved for this store only. Dealer Bot never bypasses or turns off two-step verification.</p>
+    ${tools.map(t => twofaSection(t, { compact: true })).join('')}
     <div class="note">${S.me.connections.authorization ? `Authorization signed by ${esc(S.me.connections.authorization.signer_name)} (${esc(S.me.connections.authorization.signer_title)}) on ${fmtTime(S.me.connections.authorization.signed_at)}.` : 'Authorization not signed yet.'}</div>
     <a class="btn primary" href="/signup/?tid=${esc(S.tid)}#step-vinsolutions">Change connections</a>`;
+  tools.forEach(t => wireTwofa(t, { tid: S.tid, toast, onChange: async () => { await load(); connect(); } }));
 }
 
 function brand() {

@@ -1,5 +1,6 @@
 // Self-serve dealer onboarding. Every step is saved server-side for this store only (resume later from any browser by signing in).
 import { $, $$, esc, fmtTime, creds, api, applyTheme, setLogo, car3d } from '/wl/common.js?v=1';
+import { twofaSection, wireTwofa } from '/wl/twofa.js?v=1';
 
 const STEPS = [['signup', 'Sign up'], ['brand', 'Brand'], ['vinsolutions', 'VinSolutions'], ['vauto', 'vAuto'], ['dms', 'DMS'], ['authorize', 'Authorize'], ['finish', 'Go live']];
 const CHIP = { not_connected: ['off', 'Not connected'], saved_verifying: ['amber', 'Saved – verifying'], connected: ['green', 'Connected'], needs_attention: ['red', 'Needs attention'] };
@@ -134,10 +135,12 @@ function tool(id) {
     <div class="src">Stored encrypted with your store's own key. Never shown again, never logged. ${esc(t.partner_claim)}</div>
     <div class="row mt"><button class="btn primary" id="tSave" type="button">Save login (encrypted)</button><button class="btn" id="tTest" type="button"${t.status === 'not_connected' ? ' disabled' : ''}>Test connection</button>${t.status !== 'not_connected' ? '<button class="btn danger" id="tDel" type="button">Remove</button>' : ''}</div>
     <div id="tMsg">${t.last_test ? `<div class="note ${t.last_test.ok ? '' : 'warn'}">${esc(t.last_test.message)} <span class="src">(${fmtTime(t.last_test.at)})</span></div>` : ''}</div>
+    ${twofaSection(t)}
     ${navrow(true, t.status === 'not_connected' ? 'Skip for now' : 'Continue')}`;
   const prov = $('#tProv');
   if (prov) { const upd = () => { $('#tProvOther').classList.toggle('hide', prov.value !== 'other'); $('#tProvNote').textContent = (t.provider_notes || {})[prov.value] || ''; }; prov.addEventListener('change', upd); upd(); }
   wireNav(PREV[id]);
+  wireTwofa(t, { tid: S.tid, toast, onChange: async () => { await loadMe(); tool(id); } });
   $('#tSave').addEventListener('click', async () => {
     const fields = {}; t.fields.forEach(f => { const v = $('#f_' + f.key).value; if (v) fields[f.key] = v; });
     const body = { fields }; if (prov) { body.provider = prov.value; body.provider_other = $('#tProvOther').value; }
