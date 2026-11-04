@@ -1,7 +1,9 @@
 // White-label store workspace: /s/<tenant>/ (or a mapped custom domain). The server decides what this browser may see from the
 // credential it sends (store session token or private review key); this page only renders what the API returns.
-import { $, $$, esc, fmtTime, creds, api, applyTheme, setLogo, car3d, tag } from './common.js?v=1';
-import { twofaSection, wireTwofa } from '/wl/twofa.js?v=1';
+import { $, $$, esc, fmtTime, creds, api, applyTheme, setLogo, car3d, tag } from '/wl/common.js?v=2';
+import { twofaSection, wireTwofa } from '/wl/twofa.js?v=2';
+import { colorsUI } from '/wl/colors.js?v=1';
+import { inventoryUI } from '/wl/inventory.js?v=1';
 
 const S = { tid: null, me: null, dash: null, tab: 'overview', role: null, cat: 'pricing' };
 const m = location.pathname.match(/^\/s\/([a-z0-9][a-z0-9-]{2,47})\/?$/);
@@ -10,7 +12,7 @@ const qs = new URLSearchParams(location.search);
 if (S.tid && qs.get('key')) { creds.setKey(S.tid, qs.get('key').slice(0, 200)); qs.delete('key'); history.replaceState(null, '', location.pathname + (qs.toString() ? '?' + qs : '') + location.hash); }
 if (S.tid && qs.get('signin') === '1') { qs.delete('signin'); history.replaceState(null, '', location.pathname + location.hash); }
 
-const TABS = [['overview', 'Overview'], ['inbox', 'Approval inbox'], ['workers', 'Bot workers'], ['log', 'Action log'], ['connect', 'Connect tools'], ['brand', 'Branding'], ['billing', 'Billing'], ['usage', 'Usage']];
+const TABS = [['overview', 'Overview'], ['inbox', 'Approval inbox'], ['workers', 'Bot workers'], ['log', 'Action log'], ['inventory', 'Inventory'], ['connect', 'Connect tools'], ['brand', 'Branding'], ['billing', 'Billing'], ['usage', 'Usage']];
 const ADMIN_ONLY = new Set(['brand', 'usage']);
 const STATUS_LIGHT = { not_connected: 'off', saved_verifying: 'amber', connected: 'green', needs_attention: 'red' };
 
@@ -72,7 +74,7 @@ function go(k) {
   S.tab = k; history.replaceState(null, '', '#' + k);
   $$('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
   $$('section.panel').forEach(p => p.classList.toggle('on', p.id === 'p-' + k));
-  ({ overview, inbox, workers, log, connect, brand, billing, usage })[k]();
+  ({ overview, inbox, workers, log, inventory, connect, brand, billing, usage })[k]();
 }
 
 async function refresh() { await load(); paintTabs(); go(S.tab); }
@@ -176,6 +178,22 @@ function log() {
     <tbody>${a.map(x => `<tr><td>${fmtTime(x.at)}</td><td>${esc(x.agent)}</td><td>${esc((x.action || '').replace(/_/g, ' '))}${x.title ? '<div class="src">' + esc(x.title) + '</div>' : ''}${x.reason ? '<div class="src">' + esc(x.reason) + '</div>' : ''}</td><td><span class="st ${esc(x.status)}">${esc(String(x.status).replace(/_/g, ' '))}</span></td><td>${esc(x.actor)}</td><td>${esc(x.approved_by || x.rejected_by || '—')}</td></tr>`).join('') || '<tr><td colspan="6">Nothing yet.</td></tr>'}</tbody></table></div>`;
 }
 
+async function inventory() {
+  const p = $('#p-inventory'), demo = S.role !== 'admin';
+  p.innerHTML = `<h2>Inventory</h2><p class="sub">${demo ? 'DEMO DATA: the fictional Example Motors store. Try the import with the DEMO sample file; nothing is saved here.' : 'Your imported inventory, stored for this store only. Re-import any time.'}</p>
+    ${demo ? `<div class="note">Want the step-by-step version? <a href="/signup/?demo=${esc(S.tid)}#step-inventory">Open the DEMO onboarding walkthrough</a>.</div>` : ''}<div id="invBox"></div>
+    <div id="invTable"></div>`;
+  let cur = null; try { cur = (await api(`/api/wl/t/${S.tid}/inventory`, { tid: S.tid })).import; } catch (_) {}
+  const table = s => {
+    if (!s || !s.units || !s.units.length) { $('#invTable').innerHTML = ''; return; }
+    $('#invTable').innerHTML = `<h2 class="mt2">Imported vehicles ${tag(s.label)}</h2><div class="src">Showing ${s.units.length} of ${s.counts.imported}. Prices exactly as in your file. Never changed by Dealer Bot.</div>
+      <div class="tablewrap mt"><table data-testid="inv-units"><thead><tr><th>VIN</th><th>Stock #</th><th>Year</th><th>Make</th><th>Model</th><th>Trim</th><th>Price</th><th>Miles</th><th>Status</th></tr></thead><tbody>
+      ${s.units.map(u => `<tr><td class="mono">${esc(u.vin)}</td><td>${esc(u.stock_number || '—')}</td><td>${u.year}</td><td>${esc(u.make)}</td><td>${esc(u.model)}</td><td>${esc(u.trim || '—')}</td><td>${u.price === null ? 'not listed' : '$' + Number(u.price).toLocaleString('en-US')}</td><td>${u.miles === null ? '—' : Number(u.miles).toLocaleString('en-US')}</td><td>${esc(u.status || '—')}</td></tr>`).join('')}</tbody></table></div>`;
+  };
+  inventoryUI($('#invBox'), { tid: S.tid, demo, toast, current: cur, onImported: async () => { const r = await api(`/api/wl/t/${S.tid}/inventory`, { tid: S.tid }); table(r.import); S.dash = await api(`/api/wl/t/${S.tid}/dashboard`, { tid: S.tid }); } });
+  table(cur);
+}
+
 function connect() {
   const p = $('#p-connect'), tools = S.me.connections ? S.me.connections.tools : null;
   if (!tools) { p.innerHTML = `<h2>Connect tools</h2><div class="grid">${S.dash.connections.map(c => `<div class="card"><div class="row">${light(c.status)}<b>${esc(c.name)}</b></div><div class="l mt">${esc(c.status_text)}</div></div>`).join('')}</div><div class="note">The DEMO store cannot store credentials. Create your own store to connect tools.</div><a class="btn primary mt" href="/signup/">Create your store</a>`; return; }
@@ -198,10 +216,13 @@ function brand() {
       <label class="f">Tagline</label><input type="text" id="bTag" maxlength="120" value="${esc(b.tagline)}">
       <div class="row mt"><label class="f">Base</label><input type="color" id="bPri" value="${esc(b.primary)}"><label class="f">Accent</label><input type="color" id="bAcc" value="${esc(b.accent)}"></div>
       <label class="f">Logo (PNG, JPEG or WebP, up to 300 KB)</label><input type="file" id="bLogo" accept="image/png,image/jpeg,image/webp">
-      <div class="row mt"><button class="btn primary" id="bSave" type="button">Save branding</button></div></div>
+      <div class="row mt"><button class="btn primary" id="bSave" type="button">Save branding</button></div><div id="bAuto"></div></div>
     <div class="card"><h3>Addresses</h3><div class="src">Path: ${esc(location.origin + b.path)}</div><div class="src">Subdomain: ${esc(b.subdomain || 'ready when a Dealer Bot domain is set (DEALERBOT_DOMAIN)')}</div><div class="src">Custom domains: ${esc((b.domains || []).join(', ') || 'none yet')}</div>
-    ${b.site_colors ? `<h3 class="mt2">Colors from the store's own website</h3><div class="src">Read from ${esc(b.site_colors.page)} at ${fmtTime(b.site_colors.fetched_at)}. ${esc(b.site_colors.note)}</div><table class="mt"><tbody>${b.site_colors.colors.map(c => `<tr><td><span class="swatch" data-hex="${esc(c.hex)}"></span> ${esc(c.hex)}</td><td>${esc(c.role)}<div class="src">${esc(c.source)}</div></td></tr>`).join('')}</tbody></table>` : ''}</div></div>`;
+    ${b.site_colors ? `<h3 class="mt2">${b.site_colors.auto_detected === false ? 'Colors chosen by a manager' : "Colors from the store's own website"} ${b.site_colors.auto_detected ? '<span class="autobadge">Auto-detected</span>' : ''}${b.site_colors.active === false ? ' <span class="autobadge fb">Replaced by a preset / manual accent</span>' : ''}</h3><div class="src">Read from ${esc(b.site_colors.page)} at ${fmtTime(b.site_colors.fetched_at)}. ${esc(b.site_colors.note)}${b.site_colors.accepted_by ? ' Accepted by ' + esc(b.site_colors.accepted_by) + ' · ' + fmtTime(b.site_colors.accepted_at) + '.' : ''}</div><table class="mt"><tbody>${b.site_colors.colors.map(c => `<tr><td><span class="swatch" data-hex="${esc(c.hex)}"></span> ${esc(c.hex)}</td><td>${esc(c.role)}<div class="src">${esc(c.source)}</div></td></tr>`).join('')}</tbody></table>` : ''}</div></div>`;
   $$('.swatch', p).forEach(s => s.style.background = s.dataset.hex);
+  colorsUI($('#bAuto'), { tid: S.tid, demo: false, website: (S.dash.website || {}).website_url || '', storeName: b.display_name, toast,
+    onPreview: v => { applyTheme({ ...b, ...v }); $('#bAcc').value = v.accent; },
+    onAccepted: async br => { paintBrand(br); await refresh(); toast('Colors accepted.'); } });
   $('#bSave').addEventListener('click', async () => {
     try {
       const f = $('#bLogo').files[0];

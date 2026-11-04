@@ -26,6 +26,9 @@ export function applyTheme(b) {
   const s = document.documentElement.style;
   if (b && /^#[0-9a-f]{6}$/i.test(b.primary || '')) s.setProperty('--brand', b.primary);
   if (b && /^#[0-9a-f]{6}$/i.test(b.accent || '')) s.setProperty('--accent', b.accent);
+  for (const [k, v] of [['accent_hover', '--accent-hover'], ['accent_text', '--accent-text'], ['nav', '--nav']]) {
+    if (b && /^#[0-9a-f]{6}$/i.test(b[k] || '')) s.setProperty(v, b[k]); else if (b && k in b) s.removeProperty(v);
+  }
 }
 export function setLogo(el, b) {
   el.textContent = ''; el.classList.toggle('has', !!(b && b.logo_url));

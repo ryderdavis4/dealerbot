@@ -1,10 +1,11 @@
 """/api/wl/*  White-label platform API. Every /api/wl/t/<tid>/... route resolves the tenant from the request's credential
 (auth.resolve) before touching any data; all reads/writes go through store.* with that one validated tenant id."""
 import os, re, json, time, threading, hashlib, urllib.parse, traceback, collections
-from . import store, auth, connections, workers, billing, usage, crypto, presets, twofa
+from . import store, auth, connections, workers, billing, usage, crypto, presets, twofa, brandscan, inventory
 
 MAX_JSON = 16 * 1024
 MAX_LOGO = 300 * 1024
+MAX_FEED_JSON = 6 * 1024 * 1024        # inventory file text sent as JSON
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 HOST_RE = re.compile(r"^(?=.{4,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$")
 TEXT = re.compile(r"^[\w .,&'()/+:#-]{1,120}$", re.U)
@@ -95,12 +96,12 @@ def public_brand(t):
     return {"tid": t["id"], "display_name": b.get("display_name"), "location": b.get("location") or "", "tagline": b.get("tagline") or "",
             "primary": b.get("primary") or "#c7c9ce", "accent": b.get("accent") or "#4f8cff", "has_logo": bool(b.get("logo_type")),
             "logo_url": f"/api/wl/t/{t['id']}/logo" if b.get("logo_type") else None, "demo": bool(t.get("demo")),
-            "preset": b.get("preset") or "neutral", "accent_hover": b.get("accent_hover"), "site_colors": b.get("site_colors"), "theme_note": presets.NOTE, "domains": b.get("domains") or [], "subdomain": (f"{b.get('subdomain')}.{base}" if base and b.get("subdomain") else None),
+            "preset": b.get("preset") or "neutral", "accent_hover": b.get("accent_hover"), "accent_text": b.get("accent_text"), "nav": b.get("nav"), "site_colors": b.get("site_colors"), "theme_note": presets.NOTE, "domains": b.get("domains") or [], "subdomain": (f"{b.get('subdomain')}.{base}" if base and b.get("subdomain") else None),
             "path": f"/s/{t['id']}/"}
 
 # ---------------- handlers ----------------
 ROLES = ["General Manager", "Owner / Dealer Principal", "General Sales Manager", "Used Car Manager", "Internet / BDC Manager", "Other manager"]
-STEPS = ["signup", "brand", "vinsolutions", "vauto", "dms", "authorize", "finish"]
+STEPS = ["signup", "brand", "inventory", "vinsolutions", "vauto", "dms", "authorize", "finish"]
 
 def _rate(bucket, key, per_key, glob, window=3600):
     now = time.time()
@@ -214,6 +215,12 @@ def overview_counts(tid, t):
     else:
         out.append({"key": "units", "label": "Units listed on the website", "value": None, "tag": "ACTUAL", "source": "no inventory read yet", "as_of": None,
                     "note": "Add a website / inventory feed URL. The feed is read only after it is verified."})
+    imp = (t.get("inventory_import") or {})
+    if imp:
+        src = imp.get("source") or {}
+        out.append({"key": "imported_units", "label": "Units in imported inventory (read-only copy)", "value": (imp.get("counts") or {}).get("imported"),
+                    "tag": imp.get("label") or "ACTUAL", "source": ("feed " + src.get("url", "")) if src.get("kind") == "feed_url" else ("file " + src.get("name", "upload")),
+                    "as_of": imp.get("imported_at"), "note": f"{(imp.get('counts') or {}).get('errors', 0)} row(s) not imported because of errors. Prices are never changed."})
     return out
 
 def dashboard(ctx):
@@ -230,6 +237,73 @@ def dashboard(ctx):
             "data_note": ("DEMO DATA: Example Motors is a fictional store. Every lead, unit and count here is simulated." if t.get("demo") else
                           "Labels: ACTUAL = read from a real source, MEASURED = counted by Dealer Bot, USER INPUT = typed by a manager, "
                           "ESTIMATED = computed from listed data. No number here claims that Dealer Bot caused a result.")}
+
+def brand_scan(ctx, tid, t, b):
+    """Auto-detect brand colors. Admin: the store's own website (URL saved). DEMO store: only the bundled fictional sample page or the
+    demo's own configured website; nothing is saved."""
+    preset = (t.get("brand") or {}).get("preset") or "neutral"
+    if not ctx.admin:
+        if not _rate("scan_demo", "all", 40, 120): raise HErr(429, "The demo color check is busy. Try again in a while.")
+        if b.get("source") == "sample": r = brandscan.scan_sample(preset)
+        elif b.get("url") and b.get("url") == t.get("website_url"): r = brandscan.scan(t["website_url"], preset)
+        else: raise HErr(403, "The DEMO store can only read its bundled DEMO sample website. Create your store to read your own site.")
+        r["saved"] = False; r["label"] = "DEMO"; return {"scan": r}
+    if not _rate("scan", tid, 12, 300): raise HErr(429, "Too many color checks for this store this hour.")
+    url = _url(b.get("url") or t.get("website_url"), "url", required=True)
+    r = brandscan.scan(url, preset)
+    r["saved"] = True; r["label"] = "ACTUAL" if r["ok"] else "PRESET"; r["requested_url"] = url
+    with store.lock(tid):
+        store.write(tid, "brand_scan.json", r)
+        t = store.tenant(tid); t["website_url"] = url; store.write(tid, "tenant.json", t)
+    workers.log_action(tid, "Branding", "brand_colors_auto_detected" if r["ok"] else "brand_colors_fallback_to_preset", "done", ctx.actor)
+    return {"scan": r}
+
+COLOR_ROLES = (("accent", "Accent (buttons, links)"), ("accent_hover", "Accent hover"), ("accent_text", "Text on accent"), ("nav", "Header / nav"))
+def brand_colors(ctx, tid, b):
+    vals = {}
+    for k, _ in COLOR_ROLES:
+        if not HEX.match(b.get(k) or ""): raise HErr(400, f"{k}: color like #1a2b3c")
+        vals[k] = b[k].lower()
+    scan = store.read(tid, "brand_scan.json") or {}
+    pal = scan.get("palette") or {}
+    colors = []
+    for k, label in COLOR_ROLES:
+        p = pal.get(k) or {}
+        if p.get("hex") == vals[k]: basis, src = p.get("basis") or "auto-detected", p.get("source") or ""
+        else: basis, src = "USER INPUT", "chosen by a manager" + (f" (auto-detect proposed {p['hex']})" if p.get("hex") else "")
+        colors.append({"hex": vals[k], "role": label, "key": k, "basis": basis, "source": f"{basis}: {src}" if src else basis})
+    auto = bool(scan) and any(c["basis"] == "auto-detected" for c in colors)
+    sc = {"page": scan.get("page") or "no website read", "fetched_at": scan.get("fetched_at"), "active": True, "auto_detected": auto,
+          "fallback": bool(scan.get("fallback")), "accepted_at": store.now_iso(), "accepted_by": ctx.actor, "accepted": vals,
+          "edited": any(c["basis"] == "USER INPUT" for c in colors), "colors": colors,
+          "note": ("Auto-detected from the store's own website, then reviewed and accepted by a manager." if auto else "Chosen by a manager.")
+                  + " Not official manufacturer colors."}
+    with store.lock(tid):
+        t = store.tenant(tid); br = t.setdefault("brand", {})
+        br.update(accent=vals["accent"], accent_hover=vals["accent_hover"], accent_text=vals["accent_text"], nav=vals["nav"], site_colors=sc)
+        store.write(tid, "tenant.json", t)
+    workers.log_action(tid, "Branding", "brand_colors_accepted", "done", ctx.actor, auto_detected=auto, edited=sc["edited"])
+    return {"brand": public_brand(store.tenant(tid))}
+
+def inventory_post(h, ctx, tid, t, rest):
+    if rest == "inventory/import" and not ctx.admin: raise HErr(403, "The DEMO store never saves an import. Create your store to import your inventory.")
+    if not _rate("inv_demo" if not ctx.admin else "inv", "all" if not ctx.admin else tid, 60 if ctx.admin else 120, 600):
+        raise HErr(429, "Too many inventory previews right now. Try again shortly.")
+    b = _body(h, MAX_FEED_JSON)
+    try:
+        parsed, source = inventory.read_source(b, allow_url=ctx.admin)
+        mapping = inventory.clean_mapping(b.get("mapping"), parsed["columns"])
+        if rest == "inventory/preview":
+            label = "ACTUAL" if ctx.admin else "DEMO"
+            out, _, _ = inventory.preview(parsed, mapping, label)
+            out["source"] = source; out["saved"] = False
+            if not ctx.admin: out["demo_note"] = "DEMO store: preview only, nothing is saved. Units in the DEMO sample file are fictional."
+            return 200, out
+        if mapping is None: raise HErr(400, "Confirm the column mapping first.")
+        s = inventory.save(tid, parsed, mapping, source, ctx.actor)
+    except inventory.IErr as e: raise HErr(e.code, e.msg)
+    workers.log_action(tid, "Inventory", "inventory_imported_read_only", "done", ctx.actor, rows=s["counts"]["imported"], errors=s["counts"]["errors"])
+    return 200, {"import": s, "saved": True}
 
 def handle_tenant(h, method, tid, rest, q):
     need = "write" if method == "POST" else "read"
@@ -263,6 +337,13 @@ def handle_tenant(h, method, tid, rest, q):
             admin_only(); return 200, usage.summary(tid)
         if rest == "billing": return 200, billing.status(tid)
         if rest == "automation": return 200, workers.settings(tid)
+        if rest == "inventory":
+            if not ctx.admin:
+                return 200, {"import": None, "label": "DEMO", "demo": True, "read_only_note": inventory.READ_ONLY_NOTE,
+                             "note": "The fictional DEMO store never saves an import. Try the DEMO sample file to see the preview."}
+            return 200, {"import": inventory.summary(tid, 200), "label": "ACTUAL", "demo": False, "read_only_note": inventory.READ_ONLY_NOTE}
+        if rest == "brand/scan":
+            admin_only(); return 200, {"scan": store.read(tid, "brand_scan.json"), "website_url": t.get("website_url")}
         raise HErr(404, "not found")
     # ---- POST
     if rest == "logo":
@@ -277,11 +358,22 @@ def handle_tenant(h, method, tid, rest, q):
             t = store.tenant(tid); t.setdefault("brand", {})["logo_type"] = ct; store.write(tid, "tenant.json", t)
         workers.log_action(tid, "Branding", "logo_uploaded", "done", ctx.actor)
         return 200, {"brand": public_brand(store.tenant(tid))}
+    if rest in ("inventory/preview", "inventory/import"):
+        return inventory_post(h, ctx, tid, t, rest)
     b = _body(h)
+    if rest == "brand/scan":
+        return 200, brand_scan(ctx, tid, t, b)
+    if rest == "brand/colors":
+        admin_only(); return 200, brand_colors(ctx, tid, b)
     if rest == "brand":
         admin_only()
         with store.lock(tid):
-            t = store.tenant(tid); t["brand"] = _brand_in(b, t.get("brand") or {}, tid); store.write(tid, "tenant.json", t)
+            t = store.tenant(tid); nb = _brand_in(b, t.get("brand") or {}, tid)
+            sc = nb.get("site_colors")
+            if sc and sc.get("active") and sc.get("accepted", {}).get("accent") != nb.get("accent"):
+                sc["active"] = False; sc["superseded_at"] = store.now_iso()     # a preset / manual accent replaced the auto colors
+                for k in ("accent_hover", "accent_text"): nb.pop(k, None)
+            t["brand"] = nb; store.write(tid, "tenant.json", t)
         store.invalidate_hosts(); workers.log_action(tid, "Branding", "brand_updated", "done", ctx.actor)
         return 200, {"brand": public_brand(store.tenant(tid))}
     if rest == "feed":

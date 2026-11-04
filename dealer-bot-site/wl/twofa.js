@@ -1,7 +1,7 @@
 // "Sign-in codes (2FA)" section, shared by the onboarding tool steps (/signup/) and the store's Connect tools page.
 // The authenticator setup key is write-only: it is sent once over HTTPS, encrypted server-side with this store's own key and
 // never returned. "Test code" returns only the current 6-digit code and the seconds left.
-import { $, $$, esc, fmtTime, api } from '/wl/common.js?v=1';
+import { $, $$, esc, fmtTime, api } from '/wl/common.js?v=2';
 
 const PFX = id => 'tf-' + id;
 export function twofaSection(t, { compact = false } = {}) {

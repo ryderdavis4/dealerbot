@@ -1,10 +1,13 @@
 // Self-serve dealer onboarding. Every step is saved server-side for this store only (resume later from any browser by signing in).
-import { $, $$, esc, fmtTime, creds, api, applyTheme, setLogo, car3d } from '/wl/common.js?v=1';
-import { twofaSection, wireTwofa } from '/wl/twofa.js?v=1';
+import { $, $$, esc, fmtTime, creds, api, applyTheme, setLogo, car3d } from '/wl/common.js?v=2';
+import { twofaSection, wireTwofa } from '/wl/twofa.js?v=2';
+import { colorsUI } from '/wl/colors.js?v=1';
+import { inventoryUI } from '/wl/inventory.js?v=1';
 
-const STEPS = [['signup', 'Sign up'], ['brand', 'Brand'], ['vinsolutions', 'VinSolutions'], ['vauto', 'vAuto'], ['dms', 'DMS'], ['authorize', 'Authorize'], ['finish', 'Go live']];
+const STEPS = [['signup', 'Sign up'], ['brand', 'Brand'], ['inventory', 'Inventory'], ['vinsolutions', 'VinSolutions'], ['vauto', 'vAuto'], ['dms', 'DMS'], ['authorize', 'Authorize'], ['finish', 'Go live']];
 const CHIP = { not_connected: ['off', 'Not connected'], saved_verifying: ['amber', 'Saved – verifying'], connected: ['green', 'Connected'], needs_attention: ['red', 'Needs attention'] };
-const S = { tid: null, me: null, step: 'signup', presets: [], presetNote: '', roles: [], catalog: [], logoFile: null, draft: { name: '', loc: '', primary: '#c7c9ce', accent: '#4f8cff', preset: 'neutral' } };
+const DEMO_TID = 'example-motors', DEMO_STEPS = new Set(['brand', 'inventory']);
+const S = { demo: false, tid: null, me: null, step: 'signup', presets: [], presetNote: '', roles: [], catalog: [], logoFile: null, draft: { name: '', loc: '', primary: '#c7c9ce', accent: '#4f8cff', preset: 'neutral' } };
 const toast = (msg, ok = true) => { const t = $('#toast'); t.textContent = msg; t.className = 'toast on ' + (ok ? 'ok' : 'bad'); clearTimeout(toast._t); toast._t = setTimeout(() => t.className = 'toast', 4800); };
 const tapi = (p, o = {}) => api(`/api/wl/t/${S.tid}/${p}`, { tid: S.tid, ...o });
 
@@ -12,6 +15,11 @@ async function boot() {
   car3d($('#hero'), $('#stage3d'), $('#car3d'));
   const [pr, ro, cat] = await Promise.all([api('/api/wl/presets'), api('/api/wl/roles'), api('/api/wl/connect-catalog')]);
   S.presets = pr.presets; S.presetNote = pr.note; S.roles = ro.roles; S.catalog = cat.tools; S.authText = cat.authorization_text;
+  if (new URLSearchParams(location.search).get('demo') === DEMO_TID) {      // read-only DEMO walkthrough of the new steps; nothing is saved
+    S.demo = true; S.tid = DEMO_TID; await loadMe();
+    addEventListener('hashchange', () => { const h = (location.hash.match(/^#step-([a-z]+)/) || [])[1]; if (DEMO_STEPS.has(h) && h !== S.step) show(h); });
+    const w = (location.hash.match(/^#step-([a-z]+)/) || [])[1]; return show(DEMO_STEPS.has(w) ? w : 'brand');
+  }
   const q = new URLSearchParams(location.search).get('tid'), want = (location.hash.match(/^#step-([a-z]+)/) || [])[1];
   const tid = /^[a-z0-9][a-z0-9-]{2,47}$/.test(q || '') ? q : creds.last();
   if (tid && creds.token(tid)) {
@@ -24,21 +32,25 @@ async function boot() {
 
 async function loadMe() {
   S.me = await tapi('me'); const b = S.me.brand;
-  S.draft = { name: b.display_name, loc: b.location, primary: b.primary, accent: b.accent, preset: b.preset, tagline: b.tagline, logo_url: b.logo_url };
+  S.draft = { name: b.display_name, loc: b.location, primary: b.primary, accent: b.accent, preset: b.preset, tagline: b.tagline, logo_url: b.logo_url,
+    accent_hover: b.accent_hover || null, accent_text: b.accent_text || null, nav: b.nav || null };
   paintPreview();
 }
 
-async function saveStep(step, done) { if (S.tid) try { await tapi('onboarding', { method: 'POST', body: { step, done: done ? [done] : [] } }); } catch (_) {} }
+async function saveStep(step, done) { if (S.tid && !S.demo) try { await tapi('onboarding', { method: 'POST', body: { step, done: done ? [done] : [] } }); } catch (_) {} }
 
 function paintProgress() {
   const i = Math.max(0, STEPS.findIndex(s => s[0] === S.step)), doneSet = new Set((S.me && S.me.onboarding && S.me.onboarding.done) || []);
   $('#bar').style.width = (S.me && S.me.bot_mode === 'draft_approval' ? 100 : Math.round(i / (STEPS.length - 1) * 100)) + '%';
-  $('#stepper').innerHTML = STEPS.map(([k, l], j) => `<li class="${k === S.step ? 'cur' : ''} ${doneSet.has(k) ? 'done' : ''}"><button type="button" data-s="${k}"${S.tid && k !== 'signup' ? '' : ' disabled'}>${j + 1}. ${esc(l)}</button></li>`).join('');
+  $('#stepper').innerHTML = STEPS.map(([k, l], j) => `<li class="${k === S.step ? 'cur' : ''} ${doneSet.has(k) ? 'done' : ''}"><button type="button" data-s="${k}"${S.tid && k !== 'signup' && (!S.demo || DEMO_STEPS.has(k)) ? '' : ' disabled'}>${j + 1}. ${esc(l)}</button></li>`).join('');
   $$('#stepper button').forEach(b => b.addEventListener('click', () => show(b.dataset.s)));
 }
 
 function paintPreview() {
   const d = S.draft; applyTheme(d);
+  const top = $('.pv-top'); if (top) top.style.background = d.nav ? d.nav : '';
+  const btn = $('#pvBtn'); if (btn) { btn.style.background = d.accent; btn.style.color = d.accent_text || ''; }
+  const hov = $('#pvHov'); if (hov) { hov.style.background = d.accent_hover || d.accent; hov.style.color = d.accent_text || ''; }
   $('#pvName').textContent = d.name || 'Your dealership'; $('#pvH').textContent = d.name || 'Your dealership'; $('#pvLoc').textContent = d.loc || '';
   const lg = $('#pvLogo');
   if (S.logoFile) { lg.textContent = ''; lg.classList.add('has'); const im = document.createElement('img'); im.alt = 'Logo preview'; im.src = URL.createObjectURL(S.logoFile); lg.appendChild(im); }
@@ -50,8 +62,10 @@ function paintPreview() {
 function show(step) {
   S.step = step === 'signin' ? 'signup' : step; paintProgress();
   const c = $('#stepCard'); c.classList.remove('enter'); void c.offsetWidth; c.classList.add('enter');
-  ({ signin, signup, brand, vinsolutions: tool, vauto: tool, dms: tool, authorize, finish })[step](step);
-  if (step !== 'signup' && step !== 'signin') history.replaceState(null, '', `/signup/?tid=${S.tid}#step-${step}`);
+  if (S.demo && !DEMO_STEPS.has(step) && step !== 'demo_end') step = 'demo_end';
+  const c0 = $('#stepCard'); ({ signin, signup, brand, inventory: inventoryStep, vinsolutions: tool, vauto: tool, dms: tool, authorize, finish, demo_end: demoEnd })[step](step);
+  if (S.demo) { c0.insertAdjacentHTML('afterbegin', '<div class="demo-banner" data-testid="demo-banner"><b>DEMO walkthrough</b> on the fictional Example Motors store (DEMO DATA). Nothing you do here is saved. <a href="/signup/">Create your own store</a></div>'); history.replaceState(null, '', `/signup/?demo=${DEMO_TID}#step-${step}`); }
+  else if (step !== 'signup' && step !== 'signin') history.replaceState(null, '', `/signup/?tid=${S.tid}#step-${step}`);
   window.scrollTo({ top: Math.min(window.scrollY, $('.onb-main').offsetTop - 70), behavior: 'smooth' });
 }
 
@@ -105,23 +119,44 @@ function brand() {
     ${field('brTag', 'Tagline (optional)', 'text', `maxlength="120" value="${esc(d.tagline || '')}"`)}
     <div class="row mt"><label class="f" for="brPri">Base</label><input type="color" id="brPri" value="${esc(d.primary)}"><label class="f" for="brAcc">Accent (buttons, links)</label><input type="color" id="brAcc" value="${esc(d.accent)}"></div>
     <label class="f" for="brLogo">Your dealership logo (PNG, JPEG or WebP, up to 300 KB). Do not upload manufacturer logos.</label><input type="file" id="brLogo" accept="image/png,image/jpeg,image/webp">
-    ${navrow(false, 'Save brand & continue')}<div class="err" id="brErr"></div>`;
+    <div id="brAuto"></div>
+    ${S.demo ? '<div class="navrow"><span></span><button class="btn primary" type="button" id="next">Continue to Inventory</button></div>' : navrow(false, 'Save brand & continue')}<div class="err" id="brErr"></div>`;
   $$('.dot').forEach(x => x.style.background = x.dataset.c);
+  colorsUI($('#brAuto'), { tid: S.tid, demo: S.demo, website: S.me.website_url || (S.demo ? 'https://www.example.com/' : ''), storeName: d.name, toast,
+    onPreview: v => { Object.assign(S.draft, v); $('#brAcc').value = v.accent; paintPreview(); },
+    onAccepted: (b, v) => { Object.assign(S.draft, v); $('#brAcc').value = v.accent; paintPreview(); toast('Colors accepted for your store.'); } });
   const live = () => { Object.assign(S.draft, { name: $('#brName').value, loc: $('#brLoc').value, tagline: $('#brTag').value, primary: $('#brPri').value, accent: $('#brAcc').value }); paintPreview(); };
   ['brName', 'brLoc', 'brTag', 'brPri', 'brAcc'].forEach(i => $('#' + i).addEventListener('input', live));
-  $$('.presets button').forEach(b => b.addEventListener('click', () => { const p = S.presets.find(x => x.id === b.dataset.p); S.draft.preset = p.id; $('#brPri').value = p.primary; $('#brAcc').value = p.accent; $$('.presets button').forEach(x => x.setAttribute('aria-pressed', x === b)); live(); }));
+  $$('.presets button').forEach(b => b.addEventListener('click', () => { const p = S.presets.find(x => x.id === b.dataset.p); S.draft.preset = p.id; Object.assign(S.draft, { accent_hover: null, accent_text: null, nav: null }); $('#brPri').value = p.primary; $('#brAcc').value = p.accent; $$('.presets button').forEach(x => x.setAttribute('aria-pressed', x === b)); live(); }));
   $('#brLogo').addEventListener('change', e => { const f = e.target.files[0]; if (f && f.size > 300 * 1024) { toast('Logo is larger than 300 KB', false); e.target.value = ''; return; } S.logoFile = f || null; paintPreview(); });
   wireNav();
   $('#next').addEventListener('click', async () => {
+    if (S.demo) return show('inventory');
     try {
       if (S.logoFile) await tapi('logo', { method: 'POST', raw: await S.logoFile.arrayBuffer(), ctype: S.logoFile.type });
       await tapi('brand', { method: 'POST', body: { display_name: $('#brName').value, location: $('#brLoc').value, tagline: $('#brTag').value, preset: S.draft.preset, primary: $('#brPri').value, accent: $('#brAcc').value } });
-      S.logoFile = null; await saveStep('vinsolutions', 'brand'); await loadMe(); show('vinsolutions');
+      S.logoFile = null; await saveStep('inventory', 'brand'); await loadMe(); show('inventory');
     } catch (e) { $('#brErr').textContent = e.message; }
   });
 }
 
-const NEXT = { vinsolutions: 'vauto', vauto: 'dms', dms: 'authorize' }, PREV = { vinsolutions: 'brand', vauto: 'vinsolutions', dms: 'vauto' };
+function inventoryStep() {
+  const n = STEPS.findIndex(s => s[0] === 'inventory') + 1;
+  $('#stepCard').innerHTML = `<h2>${n} · Import your inventory</h2><p class="sub">Optional, and you can redo it any time from your store page. A read-only copy lets the bot work from your real units (labeled ACTUAL).</p>
+    <div id="invBox"></div>${S.demo ? '<div class="navrow"><button class="btn" type="button" id="back">Back</button><button class="btn primary" type="button" id="next">Finish the DEMO walkthrough</button></div>' : navrow(true, 'Continue')}`;
+  api(`/api/wl/t/${S.tid}/inventory`, { tid: S.tid }).catch(() => ({})).then(cur => inventoryUI($('#invBox'), { tid: S.tid, demo: S.demo, toast, current: cur && cur.import }));
+  $('#back').addEventListener('click', () => show('brand'));
+  if (!S.demo) wireNav('brand');
+  $('#next').addEventListener('click', async () => { if (S.demo) return show('demo_end'); await saveStep('vinsolutions', 'inventory'); await loadMe(); show('vinsolutions'); });
+}
+
+function demoEnd() {
+  $('#stepCard').innerHTML = `<h2>That's the DEMO walkthrough</h2><p class="sub">On your own store, accepted colors are saved to your page and the imported inventory is stored for your store only, as a read-only copy. Connecting VinSolutions, vAuto and your DMS, the authorization and go-live happen next.</p>
+    <div class="row"><a class="btn primary" href="/signup/">Create your store</a><a class="btn" href="/s/${DEMO_TID}/">Open the DEMO store page</a><button class="btn" type="button" id="back">Back to Inventory</button></div>`;
+  $('#back').addEventListener('click', () => show('inventory'));
+}
+
+const NEXT = { vinsolutions: 'vauto', vauto: 'dms', dms: 'authorize' }, PREV = { vinsolutions: 'inventory', vauto: 'vinsolutions', dms: 'vauto' };
 function tool(id) {
   const t = S.me.connections.tools.find(x => x.id === id), n = STEPS.findIndex(s => s[0] === id) + 1, [cls, txt] = CHIP[t.status];
   $('#stepCard').innerHTML = `<div class="row"><h2>${n} · Connect ${esc(t.name)}</h2><span class="grow"></span><span class="chip ${cls}" data-testid="chip-${esc(id)}"><span class="light ${cls}"></span>${esc(txt)}</span></div>
@@ -158,7 +193,7 @@ function tool(id) {
 
 function authorize() {
   const a = S.me.connections.authorization, name = S.me.brand.display_name;
-  $('#stepCard').innerHTML = `<h2>6 · Authorize Dealer Bot</h2><p class="sub">Required before the bot turns on. Signed for <b>${esc(name)}</b>.</p>
+  $('#stepCard').innerHTML = `<h2>${STEPS.findIndex(s => s[0] === 'authorize') + 1} · Authorize Dealer Bot</h2><p class="sub">Required before the bot turns on. Signed for <b>${esc(name)}</b>.</p>
     ${a ? `<div class="note ok" data-testid="auth-signed">Signed by ${esc(a.signer_name)} (${esc(a.signer_title)}) on ${fmtTime(a.signed_at)}.</div>` : ''}
     <div class="authtext">${esc(S.authText)}</div>
     <div class="two">${'<div>' + field('auName', 'Your full name', 'text', 'maxlength="80" autocomplete="name"') + '</div><div>' + field('auTitle', 'Your title', 'text', 'maxlength="80" placeholder="General Manager"') + '</div>'}</div>
@@ -179,7 +214,7 @@ function finish() {
   const me = S.me, tools = me.connections.tools, on = me.bot_mode === 'draft_approval', a = me.connections.authorization;
   $('#stepCard').innerHTML = on ? `<p class="donebig">You're live.</p><p class="sub">The bot is ON in Draft &amp; Approval mode. It drafts work into your approval inbox; nothing is sent or executed until a manager approves. Automation toggles stay OFF until you turn them on.</p>
       <div class="row"><a class="btn primary" href="/s/${esc(S.tid)}/#inbox">Open approval inbox</a><a class="btn" href="/s/${esc(S.tid)}/">Open your store page</a></div>`
-    : `<h2>7 · Turn the bot on</h2><p class="sub">Review, then turn the bot on in Draft &amp; Approval mode.</p>`;
+    : `<h2>${STEPS.length} · Turn the bot on</h2><p class="sub">Review, then turn the bot on in Draft &amp; Approval mode.</p>`;
   $('#stepCard').innerHTML += `<div class="tablewrap mt2"><table><tbody>
       ${tools.map(t => `<tr><td><span class="light ${CHIP[t.status][0]}"></span> ${esc(t.name)}</td><td>${esc(CHIP[t.status][1])}</td><td><button class="btn" type="button" data-go="${esc(t.id)}">Edit</button></td></tr>`).join('')}
       <tr><td>Authorization</td><td>${a ? 'Signed by ' + esc(a.signer_name) : 'Not signed'}</td><td><button class="btn" type="button" data-go="authorize">${a ? 'View' : 'Sign'}</button></td></tr>
